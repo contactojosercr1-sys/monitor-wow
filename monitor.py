@@ -20,7 +20,7 @@ URL_FP = "https://" + DOMINIO_FP + "/en/lots/4784/"
 
 DOMINIO_G2G = "www." + "g2g" + ".com"
 BASE_URL_G2G = "https://" + DOMINIO_G2G + "/categories/wow-forever-accounts"
-MAX_PAGINAS_G2G = 30
+MAX_PAGINAS_G2G = 100
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -31,7 +31,7 @@ USER_AGENT = (
 DOCS_DIR = "docs"
 ARCHIVO_NOTIFICACIONES = os.path.join(DOCS_DIR, "notificaciones.json")
 ARCHIVO_CATALOGO_WEB = os.path.join(DOCS_DIR, "catalogo.json")
-MAX_NOTIFICACIONES = 500
+MAX_NOTIFICACIONES = 1000
 
 # Reglas opcionales para filtrar alertas en Telegram (la web siempre guarda todo)
 EXCLUIR_SERVICIOS_TG = True
