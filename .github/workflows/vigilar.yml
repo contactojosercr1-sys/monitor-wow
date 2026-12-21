@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar código del repositorio
+      - name: Descargar codigo
         uses: actions/checkout@v4
 
       - name: Configurar Python
@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Instalar dependencias y Chromium
+      - name: Instalar dependencias
         run: |
           pip install playwright requests
           playwright install chromium
@@ -33,7 +33,7 @@ jobs:
           CHAT_ID: ${{ secrets.CHAT_ID }}
         run: python monitor.py
 
-        - name: Guardar cambios en la base de datos JSON
+      - name: Guardar cambios
         run: |
           if [ -f "wow_forever_ofertas.json" ]; then
             git config --local user.email "action@github.com"
@@ -42,5 +42,5 @@ jobs:
             git commit -m "Actualizar registro de ofertas" || exit 0
             git push
           else
-            echo "El archivo JSON no se generó en este ciclo."
+            echo "El archivo JSON no se genero en este ciclo."
           fi
