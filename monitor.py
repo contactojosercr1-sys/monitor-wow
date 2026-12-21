@@ -15,7 +15,7 @@ def enviar_telegram(mensaje):
     if not TELEGRAM_TOKEN or not CHAT_ID:
         print("Faltan credenciales de Telegram.")
         return
-    url = "https://f"api.telegram.org/bot8932271966:AAErAXv0Sah-Go0fXArrA-k-g6c_e1j6Jc8/sendMessage"
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {"chat_id": CHAT_ID, "text": mensaje, "parse_mode": "HTML"}
     try:
         requests.post(url, data=payload, timeout=10)
@@ -89,7 +89,7 @@ def escanear_paginas():
                                 "titulo": texto.replace("\n", " "),
                                 "precio": precio,
                                 "url": (
-                                    "https://www.playerauctions.com/wow-forever-account/"
+                                    f"https://www.playerauctions.com{href}"
                                     if href.startswith("/")
                                     else href
                                 ),
