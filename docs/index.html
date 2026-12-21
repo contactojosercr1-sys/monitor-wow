@@ -61,17 +61,21 @@
 
     .topbar {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 18px 22px;
+      gap: 14px;
+      padding: 14px 20px;
       margin-bottom: 22px;
       background: linear-gradient(180deg, rgba(24, 34, 53, 0.72), rgba(14, 19, 31, 0.85));
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       backdrop-filter: blur(12px);
+    }
+
+    @media (max-width: 980px) {
+      .topbar { flex-wrap: wrap; }
     }
 
     .brand { display: flex; align-items: center; gap: 14px; }
@@ -92,17 +96,22 @@
     h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.025em; }
     .subtitle { font-size: 0.84rem; color: var(--muted); }
 
-    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+
+    @media (max-width: 980px) {
+      .topbar-right { flex-wrap: wrap; }
+    }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
+      gap: 7px;
+      font-size: 0.76rem;
+      white-space: nowrap;
       color: var(--text-soft);
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
     }
 
@@ -556,9 +565,8 @@
 
       <div class="topbar-right">
         <span class="status-pill" id="actionsUsagePill" title="Ejecuciones recientes en GitHub Actions">Actions: cargando...</span>
-        <span class="status-pill mono" id="countdownPill" title="Cuenta regresiva al próximo ciclo programado (:00 y :35 UTC)">Próximo escaneo: --:--</span>
+        <span class="status-pill mono" id="countdownPill" title="Cuenta regresiva al próximo ciclo programado (:00 y :35 UTC)">Próximo: --:--</span>
         <span class="status-pill"><span class="dot-live"></span><span id="lastUpdate">Cargando datos...</span></span>
-        <button class="btn" id="refreshBtn" type="button">↻ Actualizar</button>
       </div>
     </header>
 
@@ -1617,11 +1625,6 @@
       render();
     });
 
-    $("refreshBtn").addEventListener("click", () => {
-      loadData();
-      loadActionsUsage();
-    });
-
     function updateCountdown() {
       const pill = $("countdownPill");
       const now = new Date();
@@ -1638,13 +1641,14 @@
       const mins = Math.floor(diffSec / 60);
       const secs = diffSec % 60;
       const pad = (n) => String(n).padStart(2, "0");
-      pill.textContent = `Próximo escaneo: ${pad(mins)}m ${pad(secs)}s`;
+      pill.textContent = `Próximo: ${pad(mins)}m ${pad(secs)}s`;
     }
 
     loadData();
     loadActionsUsage();
     updateCountdown();
     setInterval(updateCountdown, 1000);
+    setInterval(loadData, 180000);
   </script>
 </body>
 </html>
