@@ -21,10 +21,19 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Cachear Playwright
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium
+
       - name: Instalar dependencias
         run: |
           pip install playwright requests beautifulsoup4
-          playwright install chromium
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            playwright install chromium
+          fi
           playwright install-deps chromium
 
       - name: Ejecutar monitor
