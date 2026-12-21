@@ -185,7 +185,7 @@
     }
 
     .kpi-card {
-      background: linear-gradient(180deg, rgba(22, 31, 47, 0.72), rgba(16, 22, 34, 0.92));
+      background: linear-gradient(180deg, rgba(20, 28, 43, 0.9), rgba(14, 19, 31, 0.98));
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px 18px;
@@ -229,7 +229,7 @@
     .text-green { color: var(--green); }
 
     .analytics-card {
-      background: linear-gradient(180deg, rgba(22, 31, 47, 0.72), rgba(16, 22, 34, 0.92));
+      background: linear-gradient(180deg, rgba(20, 28, 43, 0.9), rgba(14, 19, 31, 0.98));
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
@@ -451,7 +451,7 @@
     }
 
     .rank-card {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(20, 28, 43, 0.9), rgba(14, 19, 31, 0.98));
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
@@ -595,14 +595,14 @@
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(20, 28, 43, 0.85), rgba(14, 19, 31, 0.96));
+      background: linear-gradient(180deg, rgba(20, 28, 43, 0.9), rgba(14, 19, 31, 0.98));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -1253,13 +1253,17 @@
               <h2 class="card-title">${escapeHtml(item.titulo)}</h2>
               <div class="wow-tags">${wowBadges(item._wow)}</div>
             </div>
-            <div>
-              <div class="card-meta">
-                <span class="price mono">${escapeHtml(item.precio || "Ver enlace")}</span>
-                <span class="mono">ID: ${escapeHtml(item.id)}</span>
+            <div class="class-price-rows">
+              <div class="class-price-row highlight">
+                <span class="lbl">Precio de venta</span>
+                <span class="val mono">${escapeHtml(item.precio || "Ver enlace")}</span>
               </div>
-              <div class="card-footer" style="margin-top: 10px;">
-                <span>${escapeHtml(formatDate(item.fecha))}</span>
+              <div class="class-price-row">
+                <span class="lbl">ID de cuenta</span>
+                <span class="val mono">${escapeHtml(item.id)}</span>
+              </div>
+              <div class="class-price-row">
+                <span class="lbl">${escapeHtml(formatDate(item.fecha))}</span>
                 <a class="link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ver enlace ↗</a>
               </div>
             </div>
@@ -1309,16 +1313,20 @@
               <h2 class="card-title">${escapeHtml(item.titulo)}</h2>
               <div class="wow-tags">${wowBadges(item._wow)}</div>
             </div>
-            <div>
-              <div class="card-meta">
-                <div>
-                  ${item.precio_anterior ? `<span class="price-old mono">${escapeHtml(item.precio_anterior)}</span>` : ""}
-                  <span class="price mono">${escapeHtml(item.precio || "Ver enlace")}</span>
-                </div>
-                <span class="mono">ID: ${escapeHtml(item.id)}</span>
+            <div class="class-price-rows">
+              <div class="class-price-row highlight">
+                <span class="lbl">Precio</span>
+                <span class="val mono">
+                  ${item.precio_anterior ? `<span class="price-old">${escapeHtml(item.precio_anterior)}</span>` : ""}
+                  ${escapeHtml(item.precio || "Ver enlace")}
+                </span>
               </div>
-              <div class="card-footer" style="margin-top: 10px;">
-                <span>${escapeHtml(formatDate(item.fecha))}</span>
+              <div class="class-price-row">
+                <span class="lbl">ID de cuenta</span>
+                <span class="val mono">${escapeHtml(item.id)}</span>
+              </div>
+              <div class="class-price-row">
+                <span class="lbl">${escapeHtml(formatDate(item.fecha))}</span>
                 <a class="link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ver enlace ↗</a>
               </div>
             </div>
@@ -1353,9 +1361,15 @@
             <h2 class="card-title">${escapeHtml(item.titulo)}</h2>
             <div class="wow-tags">${wowBadges(item._wow)}</div>
           </div>
-          <div class="card-footer">
-            <span class="price mono">${escapeHtml(item.precio || "Ver enlace")}</span>
-            <a class="link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Abrir oferta ↗</a>
+          <div class="class-price-rows">
+            <div class="class-price-row highlight">
+              <span class="lbl">Precio publicado</span>
+              <span class="val mono">${escapeHtml(item.precio || "Ver enlace")}</span>
+            </div>
+            <div class="class-price-row">
+              <span class="lbl">Enlace directo</span>
+              <a class="link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Abrir oferta ↗</a>
+            </div>
           </div>
         </article>
       `).join("")}</div>`;
