@@ -276,7 +276,7 @@
 
     .filters-row {
       display: grid;
-      grid-template-columns: 1fr 105px 105px 175px auto auto auto;
+      grid-template-columns: 1fr 110px 110px 185px auto auto;
       gap: 10px;
       align-items: center;
     }
@@ -634,10 +634,6 @@
         <select id="typeOrSort" aria-label="Evento o orden">
           <option value="all">Evento: Todos</option>
         </select>
-        <label class="toggle-label">
-          <input type="checkbox" id="excludeNoiseChk" checked />
-          Sin servicios (&lt;$35)
-        </label>
         <button class="btn" id="favOnlyBtn" type="button">★ Favoritos (<span id="favCount">0</span>)</button>
         <button class="btn" id="clearFiltersBtn" type="button">Limpiar</button>
       </div>
@@ -1531,12 +1527,6 @@
     $("favOnlyBtn").addEventListener("click", () => {
       state.favOnly = !state.favOnly;
       $("favOnlyBtn").classList.toggle("active", state.favOnly);
-      state.page = 1;
-      render();
-    });
-
-    $("excludeNoiseChk").addEventListener("change", (e) => {
-      state.excludeNoise = e.target.checked;
       state.page = 1;
       render();
     });
