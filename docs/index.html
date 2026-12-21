@@ -652,10 +652,14 @@
           <option value="Warlock">Warlock</option>
           <option value="Druid">Druid</option>
         </select>
-        <select id="factionFilter" aria-label="Filtrar por facción">
+        <select id="factionFilter" aria-label="Filtrar por región y facción">
           <option value="all">Facción: Todas</option>
-          <option value="Horde">Horde (Orda)</option>
-          <option value="Alliance">Alliance (Alianza)</option>
+          <option value="US Alliance">US Alliance</option>
+          <option value="US Horde">US Horde</option>
+          <option value="EU Alliance">EU Alliance</option>
+          <option value="EU Horde">EU Horde</option>
+          <option value="Alliance">Alliance (Todas)</option>
+          <option value="Horde">Horde (Todas)</option>
         </select>
         <select id="raceFilter" aria-label="Filtrar por raza">
           <option value="all">Raza: Todas</option>
@@ -675,12 +679,12 @@
           <option value="20-39">Nivel 20–39</option>
           <option value="1-19">Nivel 1–19</option>
         </select>
-        <select id="serverFilter" aria-label="Filtrar por servidor">
+        <select id="serverFilter" aria-label="Filtrar por tipo de servidor">
           <option value="all">Servidor: Todos</option>
+          <option value="Normal">Normal</option>
           <option value="PvP">PvP</option>
-          <option value="PvE">PvE</option>
-          <option value="US">US / NA</option>
-          <option value="EU">EU</option>
+          <option value="RP">RP</option>
+          <option value="RP PvP">RP PvP</option>
         </select>
       </div>
     </div>
@@ -811,7 +815,12 @@
         if (n >= 1 && n <= 70) level = n;
       }
 
-      const mode = /\bpvp\b/i.test(t) ? "PvP" : /\bpve\b/i.test(t) ? "PvE" : null;
+      let mode = null;
+      if (/\brp[\s-]*pvp\b/i.test(t)) mode = "RP PvP";
+      else if (/\brp\b/i.test(t)) mode = "RP";
+      else if (/\bpvp\b/i.test(t)) mode = "PvP";
+      else if (/\b(?:normal|pve)\b/i.test(t)) mode = "Normal";
+
       const region = /\b(us|na)\b/i.test(t) ? "US" : /\beu\b/i.test(t) ? "EU" : null;
 
       return { faction, race, cls, level, mode, region };
@@ -911,14 +920,17 @@
       if (state.favOnly && !state.favs.has(item._key)) return false;
       if (state.source !== "all" && item.fuente !== state.source) return false;
       if (state.cls !== "all" && item._wow.cls !== state.cls) return false;
-      if (state.faction !== "all" && item._wow.faction !== state.faction) return false;
+      if (state.faction !== "all") {
+        if (state.faction === "US Alliance" && (item._wow.region !== "US" || item._wow.faction !== "Alliance")) return false;
+        if (state.faction === "US Horde" && (item._wow.region !== "US" || item._wow.faction !== "Horde")) return false;
+        if (state.faction === "EU Alliance" && (item._wow.region !== "EU" || item._wow.faction !== "Alliance")) return false;
+        if (state.faction === "EU Horde" && (item._wow.region !== "EU" || item._wow.faction !== "Horde")) return false;
+        if ((state.faction === "Alliance" || state.faction === "Horde") && item._wow.faction !== state.faction) return false;
+      }
       if (state.race !== "all" && item._wow.race !== state.race) return false;
 
-      if (state.server !== "all") {
-        if (state.server === "PvP" && item._wow.mode !== "PvP") return false;
-        if (state.server === "PvE" && item._wow.mode !== "PvE") return false;
-        if (state.server === "US" && item._wow.region !== "US") return false;
-        if (state.server === "EU" && item._wow.region !== "EU") return false;
+      if (state.server !== "all" && item._wow.mode !== state.server) {
+        return false;
       }
 
       if (state.minPrice !== null && (item._price === null || item._price < state.minPrice)) return false;
