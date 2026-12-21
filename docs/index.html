@@ -556,6 +556,7 @@
 
       <div class="topbar-right">
         <span class="status-pill" id="actionsUsagePill" title="Ejecuciones recientes en GitHub Actions">Actions: cargando...</span>
+        <span class="status-pill mono" id="countdownPill" title="Cuenta regresiva al próximo ciclo programado (:00 y :35 UTC)">Próximo escaneo: --:--</span>
         <span class="status-pill"><span class="dot-live"></span><span id="lastUpdate">Cargando datos...</span></span>
         <button class="btn" id="refreshBtn" type="button">↻ Actualizar</button>
       </div>
@@ -1621,8 +1622,29 @@
       loadActionsUsage();
     });
 
+    function updateCountdown() {
+      const pill = $("countdownPill");
+      const now = new Date();
+      const target = new Date(now);
+      target.setUTCSeconds(0, 0);
+
+      if (now.getUTCMinutes() < 35) {
+        target.setUTCMinutes(35);
+      } else {
+        target.setUTCHours(now.getUTCHours() + 1, 0, 0, 0);
+      }
+
+      const diffSec = Math.max(0, Math.floor((target - now) / 1000));
+      const mins = Math.floor(diffSec / 60);
+      const secs = diffSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      pill.textContent = `Próximo escaneo: ${pad(mins)}m ${pad(secs)}s`;
+    }
+
     loadData();
     loadActionsUsage();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
