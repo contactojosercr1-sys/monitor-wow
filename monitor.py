@@ -331,14 +331,16 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso):
     print(f"✅ [{nombre}] Total cuentas activas leídas: {len(ofertas_actuales)}")
 
     alertas = []
+    nuevas_detectadas = []
     if ofertas_anteriores:
+        # 1. Vendidas o retiradas
         for oid, datos in ofertas_anteriores.items():
             if oid not in ofertas_actuales:
                 titulo_safe = html.escape(datos.get("titulo", f"Cuenta #{oid}"))
                 precio_safe = html.escape(datos.get("precio", "Ver enlace"))
                 url_safe = html.escape(datos.get("url", ""))
                 mensaje = (
-                    f"⚔️ <b>Cuenta de WoW Forever Vendida / Retirada ({nombre})</b>\n\n"
+                    f"⚔️ <b>Cuenta Vendida / Retirada ({nombre})</b>\n\n"
                     f"📜 <b>Cuenta:</b> {titulo_safe}\n"
                     f"💰 <b>Precio:</b> {precio_safe}\n"
                     f"🆔 <b>ID:</b> <code>{oid}</code>\n"
@@ -356,7 +358,72 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso):
                         "fecha": ahora_iso,
                     }
                 )
-                print(f"[{nombre}] ¡Alerta enviada! ID: {oid}")
+                print(f"[{nombre}] ¡Alerta vendida! ID: {oid}")
+
+        # 2. Cambios de precio y cuentas nuevas
+        for oid, datos in ofertas_actuales.items():
+            titulo_safe = html.escape(datos.get("titulo", f"Cuenta #{oid}"))
+            precio_actual = datos.get("precio", "Ver enlace")
+            precio_safe = html.escape(precio_actual)
+            url_safe = html.escape(datos.get("url", ""))
+
+            if oid in ofertas_anteriores:
+                precio_ant_str = ofertas_anteriores[oid].get("precio", "")
+                p_ant = parsear_precio(precio_ant_str)
+                p_act = parsear_precio(precio_actual)
+                if p_ant is not None and p_act is not None and abs(p_act - p_ant) >= 0.01:
+                    flecha = "📉 Bajó" if p_act < p_ant else "📈 Subió"
+                    mensaje = (
+                        f"{flecha} <b>de Precio ({nombre})</b>\n\n"
+                        f"📜 <b>Cuenta:</b> {titulo_safe}\n"
+                        f"💰 <b>Precio:</b> {html.escape(precio_ant_str)} → <b>{precio_safe}</b>\n"
+                        f"🆔 <b>ID:</b> <code>{oid}</code>\n"
+                        f"🔗 <a href='{url_safe}'>Ver enlace</a>"
+                    )
+                    enviar_telegram(mensaje)
+                    alertas.append(
+                        {
+                            "id": oid,
+                            "fuente": nombre,
+                            "tipo": "precio",
+                            "titulo": datos.get("titulo", f"Cuenta #{oid}"),
+                            "precio": precio_actual,
+                            "precio_anterior": precio_ant_str,
+                            "url": datos.get("url", ""),
+                            "fecha": ahora_iso,
+                        }
+                    )
+                    print(f"[{nombre}] ¡Alerta precio! ID: {oid} ({precio_ant_str} -> {precio_actual})")
+            else:
+                alerta_nueva = {
+                    "id": oid,
+                    "fuente": nombre,
+                    "tipo": "nueva",
+                    "titulo": datos.get("titulo", f"Cuenta #{oid}"),
+                    "precio": precio_actual,
+                    "url": datos.get("url", ""),
+                    "fecha": ahora_iso,
+                }
+                alertas.append(alerta_nueva)
+                nuevas_detectadas.append((oid, titulo_safe, precio_safe, url_safe))
+
+        # Evita flood en Telegram si aparecen muchas cuentas nuevas juntas
+        if len(nuevas_detectadas) > 10:
+            enviar_telegram(
+                f"🆕 <b>{len(nuevas_detectadas)} Cuentas Nuevas en {nombre}</b>\n"
+                f"Revisa la app web para ver el listado completo."
+            )
+        else:
+            for oid, titulo_safe, precio_safe, url_safe in nuevas_detectadas:
+                mensaje = (
+                    f"🆕 <b>Cuenta Nueva ({nombre})</b>\n\n"
+                    f"📜 <b>Cuenta:</b> {titulo_safe}\n"
+                    f"💰 <b>Precio:</b> {precio_safe}\n"
+                    f"🆔 <b>ID:</b> <code>{oid}</code>\n"
+                    f"🔗 <a href='{url_safe}'>Ver enlace</a>"
+                )
+                enviar_telegram(mensaje)
+                print(f"[{nombre}] ¡Alerta nueva! ID: {oid}")
 
     with open(archivo_db, "w", encoding="utf-8") as f:
         json.dump(ofertas_actuales, f, ensure_ascii=False, indent=4)

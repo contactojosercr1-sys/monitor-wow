@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitor WoW — Alertas y Catálogo</title>
+  <title>Monitor WoW — Alertas, Filtros y Rangos de Precio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface-2: #1a2333;
-      --border: #253147;
-      --text: #e6edf7;
-      --muted: #8b9bb4;
+      --bg: #070a10;
+      --surface: #0f1520;
+      --surface-2: #161f2f;
+      --surface-glass: rgba(15, 21, 32, 0.78);
+      --border: #232f45;
+      --border-hover: #384a6b;
+      --text: #eef3fb;
+      --muted: #8a9bb5;
       --gold: #f59e0b;
       --gold-soft: rgba(245, 158, 11, 0.14);
       --red: #f87171;
@@ -20,23 +25,33 @@
       --green-soft: rgba(52, 211, 153, 0.14);
       --blue: #60a5fa;
       --blue-soft: rgba(96, 165, 250, 0.14);
-      --radius: 12px;
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.14);
+      --horde: #ef4444;
+      --horde-soft: rgba(239, 68, 68, 0.15);
+      --alliance: #3b82f6;
+      --alliance-soft: rgba(59, 130, 246, 0.15);
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.06), transparent 40%),
+                  radial-gradient(circle at top left, rgba(59, 130, 246, 0.06), transparent 40%),
+                  var(--bg);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
     }
 
+    .mono { font-family: "JetBrains Mono", monospace; }
+
     .container {
-      max-width: 1160px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 24px 16px 64px;
+      padding: 24px 16px 72px;
     }
 
     header {
@@ -45,32 +60,33 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
-      padding-bottom: 20px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(245, 158, 11, 0.05));
+      border: 1px solid rgba(245, 158, 11, 0.4);
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 22px;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.12);
     }
 
     h1 {
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     .subtitle {
@@ -92,120 +108,313 @@
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
     }
 
     button.btn {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: all 0.15s ease;
     }
 
-    button.btn:hover {
+    button.btn:hover:not(:disabled) {
       border-color: var(--gold);
-      background: #202b3e;
+      background: #1d283b;
     }
 
-    .stats {
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Top summary + Analytics grid */
+    .top-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: 1fr 1.6fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .top-grid { grid-template-columns: 1fr; }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-bottom: 24px;
     }
 
     .stat-card {
-      background: var(--surface);
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
+      font-weight: 600;
     }
 
     .stat-value {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 700;
+      margin-top: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
       margin-top: 4px;
-      color: var(--text);
     }
 
     .stat-value.gold { color: var(--gold); }
+    .stat-value.green { color: var(--green); }
+
+    /* Price Range Analytics */
+    .analytics-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .analytics-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .analytics-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .analytics-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .bar-label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .bar-row.top .bar-label {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .bar-row.top .bar-fill {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    .bar-count {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    .bar-row.top .bar-count {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Tabs & Source Chips */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
 
     .tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
     .tab {
       background: transparent;
-      border: 1px solid transparent;
+      border: none;
       color: var(--muted);
       padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.92rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      transition: all 0.15s;
     }
 
     .tab.active {
       background: var(--gold-soft);
       color: var(--gold);
-      border-color: rgba(245, 158, 11, 0.35);
     }
 
     .tab-count {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       background: rgba(255, 255, 255, 0.08);
       padding: 1px 7px;
       border-radius: 999px;
     }
 
-    .controls {
+    .source-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
     }
 
-    .controls input,
-    .controls select {
+    .chip {
       background: var(--surface);
       border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover { border-color: var(--border-hover); color: var(--text); }
+
+    .chip.active {
+      background: var(--blue-soft);
+      border-color: rgba(96, 165, 250, 0.5);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* Filters panel */
+    .filters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 1024px) {
+      .filters-panel { grid-template-columns: repeat(3, 1fr); }
+      .filters-panel input[type="search"] { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 600px) {
+      .filters-panel { grid-template-columns: 1fr 1fr; }
+    }
+
+    .filters-panel input,
+    .filters-panel select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--text);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 0.86rem;
       outline: none;
     }
 
-    .controls input {
-      flex: 1 1 260px;
+    .filters-panel input:focus,
+    .filters-panel select:focus {
+      border-color: var(--gold);
     }
 
-    .controls input:focus,
-    .controls select:focus {
-      border-color: var(--gold);
+    /* Timeline & Cards */
+    .date-group-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .date-group-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 12px;
     }
 
@@ -222,8 +431,8 @@
     }
 
     .card:hover {
-      border-color: #364766;
-      transform: translateY(-1px);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
     }
 
     .card-top {
@@ -234,10 +443,17 @@
       flex-wrap: wrap;
     }
 
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
     .badge {
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -246,28 +462,52 @@
     .badge-vendida { background: var(--red-soft); color: var(--red); }
     .badge-precio { background: var(--gold-soft); color: var(--gold); }
     .badge-nueva { background: var(--green-soft); color: var(--green); }
-    .badge-fuente { background: var(--blue-soft); color: var(--blue); }
+    .badge-pa { background: var(--blue-soft); color: var(--blue); }
+    .badge-fp { background: var(--purple-soft); color: var(--purple); }
+    .badge-g2g { background: var(--gold-soft); color: var(--gold); }
+    .badge-horde { background: var(--horde-soft); color: var(--horde); }
+    .badge-alliance { background: var(--alliance-soft); color: var(--alliance); }
+    .badge-tag {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
 
     .card-title {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--text);
       word-break: break-word;
+      line-height: 1.4;
+    }
+
+    .wow-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .card-meta {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     .price {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--gold);
+    }
+
+    .price-old {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-right: 6px;
     }
 
     .card-footer {
@@ -277,7 +517,7 @@
       gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -293,7 +533,7 @@
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
-      padding: 40px 20px;
+      padding: 44px 20px;
       text-align: center;
       color: var(--muted);
     }
@@ -303,7 +543,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-top: 22px;
+      margin-top: 24px;
     }
 
     .hidden { display: none !important; }
@@ -315,50 +555,94 @@
       <div class="brand">
         <div class="brand-icon">⚔️</div>
         <div>
-          <h1>Monitor WoW</h1>
-          <div class="subtitle">Seguimiento de cuentas y alertas en tiempo real</div>
+          <h1>Monitor WoW Forever</h1>
+          <div class="subtitle">PlayerAuctions · FunPay · G2G — Alertas y análisis de mercado</div>
         </div>
       </div>
       <div class="header-actions">
-        <span class="pill" id="lastUpdate">Actualización: cargando...</span>
-        <button class="btn" id="refreshBtn" type="button">↻ Recargar</button>
+        <span class="pill"><span class="dot-live"></span><span id="lastUpdate">Cargando...</span></span>
+        <button class="btn" id="refreshBtn" type="button">↻ Actualizar</button>
       </div>
     </header>
 
-    <section class="stats">
-      <div class="stat-card">
-        <div class="stat-label">Notificaciones</div>
-        <div class="stat-value gold" id="statAlerts">0</div>
+    <section class="top-grid">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Notificaciones</div>
+          <div class="stat-value gold mono" id="statAlerts">0</div>
+          <div class="stat-sub" id="statAlertsSub">Vendidas, precios y nuevas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Cuentas activas</div>
+          <div class="stat-value mono" id="statCatalog">0</div>
+          <div class="stat-sub" id="statSourcesSub">3 tiendas conectadas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Precio promedio</div>
+          <div class="stat-value green mono" id="statAvgPrice">—</div>
+          <div class="stat-sub">Según filtro actual</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Rango más común</div>
+          <div class="stat-value gold mono" id="statTopBracket" style="font-size:1.25rem;">—</div>
+          <div class="stat-sub" id="statTopBracketSub">Sin datos</div>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Cuentas activas</div>
-        <div class="stat-value" id="statCatalog">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Páginas monitoreadas</div>
-        <div class="stat-value" id="statSources">1</div>
+
+      <div class="analytics-card">
+        <div class="analytics-header">
+          <span class="analytics-title">📊 Distribución por rango de precio</span>
+          <span class="analytics-meta" id="analyticsScope">Calculando...</span>
+        </div>
+        <div class="bars" id="priceBars"></div>
       </div>
     </section>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="alerts" type="button">
-        Notificaciones <span class="tab-count" id="tabAlertsCount">0</span>
-      </button>
-      <button class="tab" data-tab="catalog" type="button">
-        Catálogo activo <span class="tab-count" id="tabCatalogCount">0</span>
-      </button>
+    <div class="nav-bar">
+      <div class="tabs">
+        <button class="tab active" data-tab="alerts" type="button">
+          🔔 Notificaciones <span class="tab-count mono" id="tabAlertsCount">0</span>
+        </button>
+        <button class="tab" data-tab="catalog" type="button">
+          🛒 Catálogo activo <span class="tab-count mono" id="tabCatalogCount">0</span>
+        </button>
+      </div>
+
+      <div class="source-chips" id="sourceChips"></div>
     </div>
 
-    <div class="controls">
-      <input type="search" id="searchInput" placeholder="Buscar por título, clase, nivel o ID..." />
-      <select id="sourceFilter">
-        <option value="all">Todas las páginas</option>
+    <div class="filters-panel">
+      <input type="search" id="searchInput" placeholder="Buscar por título, clase, montura, oro o ID..." />
+      <select id="factionFilter">
+        <option value="all">Facción: Todas</option>
+        <option value="Horde">🔴 Horde (Orda)</option>
+        <option value="Alliance">🔵 Alliance (Alianza)</option>
       </select>
-      <select id="sortSelect">
-        <option value="default">Orden por defecto</option>
-        <option value="price-asc">Precio: menor a mayor</option>
-        <option value="price-desc">Precio: mayor a menor</option>
+      <select id="raceFilter">
+        <option value="all">Raza: Todas</option>
+        <option value="Human">Human</option>
+        <option value="Dwarf">Dwarf</option>
+        <option value="Night Elf">Night Elf</option>
+        <option value="Gnome">Gnome</option>
+        <option value="Orc">Orc</option>
+        <option value="Undead">Undead</option>
+        <option value="Tauren">Tauren</option>
+        <option value="Troll">Troll</option>
       </select>
+      <select id="levelFilter">
+        <option value="all">Nivel: Todos</option>
+        <option value="60">Nivel 60</option>
+        <option value="40-59">Nivel 40–59</option>
+        <option value="20-39">Nivel 20–39</option>
+        <option value="1-19">Nivel 1–19</option>
+      </select>
+      <select id="typeOrSort">
+        <option value="all">Evento: Todos</option>
+        <option value="vendida">Vendida / Retirada</option>
+        <option value="precio">Cambio de precio</option>
+        <option value="nueva">Cuenta nueva</option>
+      </select>
+      <button class="btn" id="clearFiltersBtn" type="button" title="Limpiar filtros">✕ Limpiar</button>
     </div>
 
     <main id="alertsView"></main>
@@ -367,13 +651,42 @@
   </div>
 
   <script>
+    const RACES = [
+      { name: "Night Elf", regex: /\bnight\s*elf\b|\bne\b/i, faction: "Alliance" },
+      { name: "Human", regex: /\bhuman\b/i, faction: "Alliance" },
+      { name: "Dwarf", regex: /\bdwarf\b/i, faction: "Alliance" },
+      { name: "Gnome", regex: /\bgnome\b/i, faction: "Alliance" },
+      { name: "Orc", regex: /\borc\b/i, faction: "Horde" },
+      { name: "Undead", regex: /\bundead\b|\bud\b/i, faction: "Horde" },
+      { name: "Tauren", regex: /\btauren\b/i, faction: "Horde" },
+      { name: "Troll", regex: /\btroll\b/i, faction: "Horde" },
+      { name: "Blood Elf", regex: /\bblood\s*elf\b|\bbelf\b/i, faction: "Horde" },
+      { name: "Draenei", regex: /\bdraenei\b/i, faction: "Alliance" },
+    ];
+
+    const CLASSES = [
+      "Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid"
+    ];
+
+    const BRACKETS = [
+      { label: "< $100", min: 0, max: 100 },
+      { label: "$100–$200", min: 100, max: 200 },
+      { label: "$200–$350", min: 200, max: 350 },
+      { label: "$350–$500", min: 350, max: 500 },
+      { label: "$500+", min: 500, max: Infinity },
+    ];
+
     const state = {
       tab: "alerts",
       alerts: [],
       catalog: [],
-      sources: [],
+      sources: ["PlayerAuctions", "FunPay", "G2G"],
       search: "",
       source: "all",
+      faction: "all",
+      race: "all",
+      level: "all",
+      alertType: "all",
       sort: "default",
       page: 1,
       perPage: 60,
@@ -385,6 +698,59 @@
       const div = document.createElement("div");
       div.textContent = text ?? "";
       return div.innerHTML;
+    }
+
+    function extractPriceNum(item) {
+      if (typeof item.precio_num === "number" && !Number.isNaN(item.precio_num)) {
+        return item.precio_num;
+      }
+      const m = String(item.precio || "").match(/(\d+(?:,\d{3})*(?:\.\d{2})?)/);
+      return m ? parseFloat(m[1].replace(/,/g, "")) : null;
+    }
+
+    function extractWoWInfo(titulo) {
+      const t = titulo || "";
+      let race = null;
+      let faction = null;
+
+      for (const r of RACES) {
+        if (r.regex.test(t)) {
+          race = r.name;
+          faction = r.faction;
+          break;
+        }
+      }
+
+      if (/\bhorde\b|\borda\b/i.test(t)) faction = "Horde";
+      else if (/\balliance\b|\balianza\b/i.test(t)) faction = "Alliance";
+
+      let cls = null;
+      for (const c of CLASSES) {
+        if (new RegExp(`\\b${c}\\b`, "i").test(t)) {
+          cls = c;
+          break;
+        }
+      }
+
+      let level = null;
+      const lvlMatch =
+        t.match(/\b(?:lvl|lv|level)\s*[:.]?\s*(\d{1,2})\b/i) ||
+        t.match(/\b(60)\b(?=\s*(?:alliance|horde|pvp|pve|human|orc|undead|night|dwarf|gnome|tauren|troll|mage|warrior|priest|rogue|hunter|paladin|warlock|druid|shaman|\|))/i);
+      if (lvlMatch) {
+        const n = parseInt(lvlMatch[1], 10);
+        if (n >= 1 && n <= 70) level = n;
+      }
+
+      return { faction, race, cls, level };
+    }
+
+    function enrichItem(item) {
+      return {
+        ...item,
+        fuente: item.fuente || "PlayerAuctions",
+        _price: extractPriceNum(item),
+        _wow: extractWoWInfo(item.titulo),
+      };
     }
 
     function formatDate(iso) {
@@ -399,82 +765,208 @@
       });
     }
 
-    function badgeForType(tipo) {
+    function relativeTime(iso) {
+      if (!iso) return "";
+      const diffMs = Date.now() - new Date(iso).getTime();
+      if (Number.isNaN(diffMs) || diffMs < 0) return "";
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 1) return "ahora";
+      if (mins < 60) return `hace ${mins} min`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `hace ${hrs} h`;
+      const days = Math.floor(hrs / 24);
+      return `hace ${days} d`;
+    }
+
+    function dayBucket(iso) {
+      if (!iso) return "Sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "Sin fecha";
+      const today = new Date();
+      const yest = new Date(today);
+      yest.setDate(today.getDate() - 1);
+      if (d.toDateString() === today.toDateString()) return "Hoy";
+      if (d.toDateString() === yest.toDateString()) return "Ayer";
+      return d.toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" });
+    }
+
+    function sourceBadge(fuente) {
+      if (fuente === "FunPay") return '<span class="badge badge-fp">FunPay</span>';
+      if (fuente === "G2G") return '<span class="badge badge-g2g">G2G</span>';
+      return '<span class="badge badge-pa">PlayerAuctions</span>';
+    }
+
+    function typeBadge(tipo) {
       if (tipo === "precio") return '<span class="badge badge-precio">Cambio de precio</span>';
       if (tipo === "nueva") return '<span class="badge badge-nueva">Nueva</span>';
       return '<span class="badge badge-vendida">Vendida / Retirada</span>';
     }
 
-    function filterAndSort(items, isAlerts) {
-      const q = state.search.trim().toLowerCase();
-      let list = items.filter((item) => {
-        if (state.source !== "all" && (item.fuente || "PlayerAuctions") !== state.source) {
-          return false;
-        }
-        if (!q) return true;
-        return (
-          (item.titulo || "").toLowerCase().includes(q) ||
-          String(item.id || "").toLowerCase().includes(q) ||
-          (item.precio || "").toLowerCase().includes(q)
-        );
-      });
+    function wowBadges(wow) {
+      const tags = [];
+      if (wow.faction === "Horde") tags.push('<span class="badge badge-horde">Horde</span>');
+      else if (wow.faction === "Alliance") tags.push('<span class="badge badge-alliance">Alliance</span>');
+      if (wow.race) tags.push(`<span class="badge badge-tag">${escapeHtml(wow.race)}</span>`);
+      if (wow.cls) tags.push(`<span class="badge badge-tag">${escapeHtml(wow.cls)}</span>`);
+      if (wow.level !== null) tags.push(`<span class="badge badge-tag mono">Lv ${wow.level}</span>`);
+      return tags.join("");
+    }
 
-      if (state.sort !== "default") {
-        list = [...list].sort((a, b) => {
-          const pa = typeof a.precio_num === "number" ? a.precio_num : parseFloat(String(a.precio || "").replace(/[^0-9.]/g, "")) || Infinity;
-          const pb = typeof b.precio_num === "number" ? b.precio_num : parseFloat(String(b.precio || "").replace(/[^0-9.]/g, "")) || Infinity;
-          return state.sort === "price-asc" ? pa - pb : pb - pa;
-        });
-      } else if (isAlerts) {
-        list = [...list];
+    function matchesFilters(item, isAlerts) {
+      if (state.source !== "all" && item.fuente !== state.source) return false;
+      if (state.faction !== "all" && item._wow.faction !== state.faction) return false;
+      if (state.race !== "all" && item._wow.race !== state.race) return false;
+
+      if (state.level !== "all") {
+        const lv = item._wow.level;
+        if (lv === null) return false;
+        if (state.level === "60" && lv !== 60) return false;
+        if (state.level === "40-59" && (lv < 40 || lv > 59)) return false;
+        if (state.level === "20-39" && (lv < 20 || lv > 39)) return false;
+        if (state.level === "1-19" && (lv < 1 || lv > 19)) return false;
       }
 
+      if (isAlerts && state.alertType !== "all" && (item.tipo || "vendida") !== state.alertType) {
+        return false;
+      }
+
+      const q = state.search.trim().toLowerCase();
+      if (q) {
+        const hit =
+          (item.titulo || "").toLowerCase().includes(q) ||
+          String(item.id || "").toLowerCase().includes(q) ||
+          (item.precio || "").toLowerCase().includes(q);
+        if (!hit) return false;
+      }
+
+      return true;
+    }
+
+    function getFilteredList(isAlerts) {
+      const base = isAlerts ? state.alerts : state.catalog;
+      let list = base.filter((item) => matchesFilters(item, isAlerts));
+
+      if (!isAlerts && state.sort !== "default") {
+        list = [...list].sort((a, b) => {
+          const pa = a._price ?? Infinity;
+          const pb = b._price ?? Infinity;
+          return state.sort === "price-asc" ? pa - pb : pb - pa;
+        });
+      }
       return list;
     }
 
-    function renderAlerts() {
-      const container = $("alertsView");
-      const list = filterAndSort(state.alerts, true);
+    function updateAnalytics(filteredList, isAlerts) {
+      let target = filteredList;
+      let scopeText = `Catálogo filtrado (${filteredList.length})`;
 
+      if (isAlerts) {
+        const sold = filteredList.filter((i) => (i.tipo || "vendida") === "vendida");
+        target = sold.length ? sold : filteredList;
+        scopeText = sold.length
+          ? `Basado en ${sold.length} cuentas vendidas/retiradas`
+          : `Basado en ${filteredList.length} notificaciones`;
+      }
+
+      const priced = target.map((i) => i._price).filter((p) => p !== null && p > 0);
+      $("analyticsScope").textContent = scopeText;
+
+      if (!priced.length) {
+        $("statAvgPrice").textContent = "—";
+        $("statTopBracket").textContent = "—";
+        $("statTopBracketSub").textContent = "Sin precios suficientes";
+        $("priceBars").innerHTML = `<div style="color:var(--muted);font-size:0.84rem;">No hay precios disponibles para este filtro.</div>`;
+        return;
+      }
+
+      const avg = priced.reduce((acc, v) => acc + v, 0) / priced.length;
+      $("statAvgPrice").textContent = `$${avg.toFixed(0)}`;
+
+      const counts = BRACKETS.map((b) => ({
+        ...b,
+        count: priced.filter((p) => p >= b.min && p < b.max).length,
+      }));
+
+      const maxCount = Math.max(...counts.map((c) => c.count), 1);
+      const top = counts.reduce((best, cur) => (cur.count > best.count ? cur : best), counts[0]);
+
+      const topPct = Math.round((top.count / priced.length) * 100);
+      $("statTopBracket").textContent = top.label;
+      $("statTopBracketSub").textContent = `${top.count} cuentas (${topPct}%)`;
+
+      $("priceBars").innerHTML = counts.map((c) => {
+        const pct = Math.round((c.count / priced.length) * 100);
+        const width = Math.round((c.count / maxCount) * 100);
+        const isTop = c.label === top.label && c.count > 0;
+        return `
+          <div class="bar-row ${isTop ? "top" : ""}">
+            <span class="bar-label mono">${c.label}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div>
+            <span class="bar-count mono">${c.count} (${pct}%)</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAlerts(list) {
+      const container = $("alertsView");
       if (!list.length) {
         container.innerHTML = `
           <div class="empty">
-            <strong>Todavía no hay notificaciones registradas.</strong><br/>
-            Cuando el monitor detecte una cuenta vendida o retirada, aparecerá aquí automáticamente.
+            <strong>No hay notificaciones para este filtro.</strong><br/>
+            Prueba limpiando los filtros o esperando al próximo ciclo del monitor.
           </div>`;
         return;
       }
 
-      container.innerHTML = `<div class="grid">${list.map((item) => `
-        <article class="card">
-          <div>
-            <div class="card-top">
-              ${badgeForType(item.tipo)}
-              <span class="badge badge-fuente">${escapeHtml(item.fuente || "PlayerAuctions")}</span>
+      const groups = new Map();
+      for (const item of list) {
+        const key = dayBucket(item.fecha);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(item);
+      }
+
+      let html = "";
+      for (const [day, items] of groups.entries()) {
+        html += `<div class="date-group-title">${escapeHtml(day)} (${items.length})</div>`;
+        html += `<div class="grid">${items.map((item) => `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="badge-group">
+                  ${typeBadge(item.tipo)}
+                  ${sourceBadge(item.fuente)}
+                </div>
+                <span class="mono" style="font-size:0.74rem;color:var(--muted);">${escapeHtml(relativeTime(item.fecha))}</span>
+              </div>
+              <h2 class="card-title" style="margin-top: 10px;">${escapeHtml(item.titulo)}</h2>
+              <div class="wow-tags">${wowBadges(item._wow)}</div>
             </div>
-            <h2 class="card-title" style="margin-top: 10px;">${escapeHtml(item.titulo)}</h2>
-          </div>
-          <div>
-            <div class="card-meta">
-              <span class="price">${escapeHtml(item.precio || "Ver enlace")}</span>
-              <span>ID: ${escapeHtml(item.id)}</span>
+            <div>
+              <div class="card-meta">
+                <div>
+                  ${item.precio_anterior ? `<span class="price-old mono">${escapeHtml(item.precio_anterior)}</span>` : ""}
+                  <span class="price mono">${escapeHtml(item.precio || "Ver enlace")}</span>
+                </div>
+                <span class="mono">ID: ${escapeHtml(item.id)}</span>
+              </div>
+              <div class="card-footer" style="margin-top: 10px;">
+                <span>${escapeHtml(formatDate(item.fecha))}</span>
+                <a class="link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ver enlace ↗</a>
+              </div>
             </div>
-            <div class="card-footer" style="margin-top: 10px;">
-              <span>${escapeHtml(formatDate(item.fecha))}</span>
-              <a class="link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ver enlace ↗</a>
-            </div>
-          </div>
-        </article>
-      `).join("")}</div>`;
+          </article>
+        `).join("")}</div>`;
+      }
+      container.innerHTML = html;
     }
 
-    function renderCatalog() {
+    function renderCatalog(list) {
       const container = $("catalogView");
       const pagination = $("pagination");
-      const list = filterAndSort(state.catalog, false);
 
       if (!list.length) {
-        container.innerHTML = `<div class="empty">No se encontraron cuentas con ese filtro.</div>`;
+        container.innerHTML = `<div class="empty">No se encontraron cuentas activas con ese filtro.</div>`;
         pagination.classList.add("hidden");
         return;
       }
@@ -488,13 +980,14 @@
         <article class="card">
           <div>
             <div class="card-top">
-              <span class="badge badge-fuente">${escapeHtml(item.fuente || "PlayerAuctions")}</span>
-              <span style="font-size:0.78rem;color:var(--muted);">ID: ${escapeHtml(item.id)}</span>
+              ${sourceBadge(item.fuente)}
+              <span class="mono" style="font-size:0.74rem;color:var(--muted);">ID: ${escapeHtml(item.id)}</span>
             </div>
             <h2 class="card-title" style="margin-top: 10px;">${escapeHtml(item.titulo)}</h2>
+            <div class="wow-tags">${wowBadges(item._wow)}</div>
           </div>
           <div class="card-footer">
-            <span class="price">${escapeHtml(item.precio || "Ver enlace")}</span>
+            <span class="price mono">${escapeHtml(item.precio || "Ver enlace")}</span>
             <a class="link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Abrir oferta ↗</a>
           </div>
         </article>
@@ -504,13 +997,60 @@
         pagination.classList.remove("hidden");
         pagination.innerHTML = `
           <button class="btn" id="prevPage" ${state.page <= 1 ? "disabled" : ""}>← Anterior</button>
-          <span class="pill">Página ${state.page} de ${totalPages} (${list.length} resultados)</span>
+          <span class="pill mono">Página ${state.page} / ${totalPages} (${list.length})</span>
           <button class="btn" id="nextPage" ${state.page >= totalPages ? "disabled" : ""}>Siguiente →</button>
         `;
-        $("prevPage").onclick = () => { state.page--; renderCatalog(); window.scrollTo({ top: 0, behavior: "smooth" }); };
-        $("nextPage").onclick = () => { state.page++; renderCatalog(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        $("prevPage").onclick = () => { state.page--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        $("nextPage").onclick = () => { state.page++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
       } else {
         pagination.classList.add("hidden");
+      }
+    }
+
+    function renderSourceChips() {
+      const counts = {};
+      const base = state.tab === "alerts" ? state.alerts : state.catalog;
+      for (const item of base) {
+        counts[item.fuente] = (counts[item.fuente] || 0) + 1;
+      }
+
+      const chips = [
+        { key: "all", label: `Todas (${base.length})` },
+        ...state.sources.map((s) => ({ key: s, label: `${s} (${counts[s] || 0})` })),
+      ];
+
+      $("sourceChips").innerHTML = chips.map((c) => `
+        <button type="button" class="chip ${state.source === c.key ? "active" : ""}" data-source="${escapeHtml(c.key)}">
+          ${escapeHtml(c.label)}
+        </button>
+      `).join("");
+
+      $("sourceChips").querySelectorAll(".chip").forEach((el) => {
+        el.onclick = () => {
+          state.source = el.dataset.source;
+          state.page = 1;
+          render();
+        };
+      });
+    }
+
+    function syncTypeOrSortControl() {
+      const sel = $("typeOrSort");
+      if (state.tab === "alerts") {
+        sel.innerHTML = `
+          <option value="all">Evento: Todos</option>
+          <option value="vendida">Vendida / Retirada</option>
+          <option value="precio">Cambio de precio</option>
+          <option value="nueva">Cuenta nueva</option>
+        `;
+        sel.value = state.alertType;
+      } else {
+        sel.innerHTML = `
+          <option value="default">Orden: Por defecto</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+        `;
+        sel.value = state.sort;
       }
     }
 
@@ -518,11 +1058,16 @@
       const isAlerts = state.tab === "alerts";
       $("alertsView").classList.toggle("hidden", !isAlerts);
       $("catalogView").classList.toggle("hidden", isAlerts);
+
+      renderSourceChips();
+      const list = getFilteredList(isAlerts);
+      updateAnalytics(list, isAlerts);
+
       if (isAlerts) {
         $("pagination").classList.add("hidden");
-        renderAlerts();
+        renderAlerts(list);
       } else {
-        renderCatalog();
+        renderCatalog(list);
       }
     }
 
@@ -534,32 +1079,29 @@
           fetch(`./catalogo.json${bust}`),
         ]);
 
-        state.alerts = alertsRes.ok ? await alertsRes.json() : [];
-        if (!Array.isArray(state.alerts)) state.alerts = [];
+        const rawAlerts = alertsRes.ok ? await alertsRes.json() : [];
+        state.alerts = Array.isArray(rawAlerts) ? rawAlerts.map(enrichItem) : [];
 
         if (catalogRes.ok) {
           const catData = await catalogRes.json();
-          state.catalog = Array.isArray(catData.ofertas) ? catData.ofertas : [];
-          state.sources = Array.isArray(catData.fuentes) ? catData.fuentes : ["PlayerAuctions"];
-          $("lastUpdate").textContent = `Actualización: ${formatDate(catData.ultima_actualizacion)}`;
+          const rawCat = Array.isArray(catData.ofertas) ? catData.ofertas : [];
+          state.catalog = rawCat.map(enrichItem);
+          state.sources = Array.isArray(catData.fuentes) && catData.fuentes.length
+            ? catData.fuentes
+            : ["PlayerAuctions", "FunPay", "G2G"];
+          $("lastUpdate").textContent = `Actualizado: ${formatDate(catData.ultima_actualizacion)}`;
         } else {
           state.catalog = [];
-          state.sources = ["PlayerAuctions"];
-          $("lastUpdate").textContent = "Actualización: pendiente";
+          $("lastUpdate").textContent = "Actualización pendiente";
         }
 
         $("statAlerts").textContent = state.alerts.length;
         $("statCatalog").textContent = state.catalog.length;
-        $("statSources").textContent = state.sources.length || 1;
+        $("statSourcesSub").textContent = `${state.sources.length} tiendas conectadas`;
         $("tabAlertsCount").textContent = state.alerts.length;
         $("tabCatalogCount").textContent = state.catalog.length;
 
-        const sourceSelect = $("sourceFilter");
-        const currentSource = state.source;
-        sourceSelect.innerHTML = `<option value="all">Todas las páginas</option>` +
-          state.sources.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
-        sourceSelect.value = state.sources.includes(currentSource) ? currentSource : "all";
-
+        syncTypeOrSortControl();
         render();
       } catch (err) {
         console.error(err);
@@ -573,25 +1115,37 @@
         btn.classList.add("active");
         state.tab = btn.dataset.tab;
         state.page = 1;
+        syncTypeOrSortControl();
         render();
       });
     });
 
-    $("searchInput").addEventListener("input", (e) => {
-      state.search = e.target.value;
+    $("searchInput").addEventListener("input", (e) => { state.search = e.target.value; state.page = 1; render(); });
+    $("factionFilter").addEventListener("change", (e) => { state.faction = e.target.value; state.page = 1; render(); });
+    $("raceFilter").addEventListener("change", (e) => { state.race = e.target.value; state.page = 1; render(); });
+    $("levelFilter").addEventListener("change", (e) => { state.level = e.target.value; state.page = 1; render(); });
+
+    $("typeOrSort").addEventListener("change", (e) => {
+      if (state.tab === "alerts") state.alertType = e.target.value;
+      else state.sort = e.target.value;
       state.page = 1;
       render();
     });
 
-    $("sourceFilter").addEventListener("change", (e) => {
-      state.source = e.target.value;
+    $("clearFiltersBtn").addEventListener("click", () => {
+      state.search = "";
+      state.source = "all";
+      state.faction = "all";
+      state.race = "all";
+      state.level = "all";
+      state.alertType = "all";
+      state.sort = "default";
       state.page = 1;
-      render();
-    });
-
-    $("sortSelect").addEventListener("change", (e) => {
-      state.sort = e.target.value;
-      state.page = 1;
+      $("searchInput").value = "";
+      $("factionFilter").value = "all";
+      $("raceFilter").value = "all";
+      $("levelFilter").value = "all";
+      syncTypeOrSortControl();
       render();
     });
 
