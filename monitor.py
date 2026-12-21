@@ -10,7 +10,7 @@ CHAT_ID = os.environ.get("CHAT_ID")
 # URLs construidas por partes para evitar recortes al copiar
 DOMINIO_PA = "www." + "playerauctions" + ".com"
 BASE_URL = "https://" + DOMINIO_PA + "/wow-forever-account/"
-PAGINAS_A_REVISAR = 3
+MAX_PAGINAS = 50  # Suficiente para cubrir las ~44 páginas (1,309+ cuentas)
 ARCHIVO_DB = "wow_forever_ofertas.json"
 
 def enviar_telegram(mensaje):
@@ -25,7 +25,7 @@ def enviar_telegram(mensaje):
     except Exception as e:
         print(f"Error enviando a Telegram: {e}")
 
-def escanear_paginas():
+def escanear_todas_las_paginas():
     ofertas_encontradas = {}
 
     with sync_playwright() as p:
@@ -43,30 +43,28 @@ def escanear_paginas():
         )
         page = context.new_page()
 
-        for pagina in range(1, PAGINAS_A_REVISAR + 1):
+        for pagina in range(1, MAX_PAGINAS + 1):
             url = f"{BASE_URL}?PageIndex={pagina}" if pagina > 1 else BASE_URL
-            print(f"Escaneando página {pagina}...")
 
             try:
-                page.goto(url, wait_until="networkidle", timeout=60000)
-                page.mouse.wheel(0, 2000)
-                page.wait_for_timeout(4000)
+                page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                page.wait_for_timeout(1800)
 
                 html = page.content()
-                # Capturamos el formato exacto: /wow-forever-account/305799217a!titulo-de-la-cuenta/
                 matches = re.findall(
                     r'(/wow-forever-account/(\d{7,12})a!([^"\'?#]*))', html
                 )
 
+                nuevas_en_pagina = 0
                 for ruta, oid, slug in matches:
                     if oid not in ofertas_encontradas:
+                        nuevas_en_pagina += 1
                         titulo_limpio = (
                             slug.strip("/").replace("-", " ").title()
                             if slug.strip("/")
                             else f"Cuenta WoW Forever #{oid}"
                         )
 
-                        # Intentamos extraer el precio de la tarjeta en pantalla
                         precio = "Ver enlace"
                         try:
                             el = page.locator(f"a[href*='{oid}a!']").first
@@ -89,6 +87,13 @@ def escanear_paginas():
                             "url": f"https://{DOMINIO_PA}{ruta}",
                         }
 
+                print(f"Página {pagina}: +{nuevas_en_pagina} cuentas (Acumulado: {len(ofertas_encontradas)})")
+
+                # Si una página ya no trae cuentas nuevas, llegamos al final del catálogo
+                if nuevas_en_pagina == 0:
+                    print("Fin del listado alcanzado.")
+                    break
+
             except Exception as e:
                 print(f"Error en página {pagina}: {e}")
 
@@ -102,15 +107,20 @@ def monitorear():
     else:
         ofertas_anteriores = {}
 
-    ofertas_actuales = escanear_paginas()
+    ofertas_actuales = escanear_todas_las_paginas()
 
-    if len(ofertas_actuales) < 5:
+    # Seguro anti-fallos: si detecta menos del 80% de las ofertas anteriores, aborta para evitar falsas alarmas
+    if ofertas_anteriores and len(ofertas_actuales) < len(ofertas_anteriores) * 0.8:
         print(
-            f"Advertencia: Solo se detectaron {len(ofertas_actuales)} ofertas. Abortando."
+            f"Advertencia: Escaneo incompleto ({len(ofertas_actuales)} vs {len(ofertas_anteriores)}). Abortando para evitar falsas alertas."
         )
         return
 
-    print(f"Total ofertas activas detectadas: {len(ofertas_actuales)}")
+    if len(ofertas_actuales) < 50:
+        print(f"Advertencia: Muy pocas ofertas detectadas ({len(ofertas_actuales)}). Abortando.")
+        return
+
+    print(f"✅ Total cuentas activas leídas: {len(ofertas_actuales)}")
 
     if ofertas_anteriores:
         for oid, datos in ofertas_anteriores.items():
