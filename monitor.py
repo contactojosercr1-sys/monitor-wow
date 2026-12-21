@@ -455,7 +455,7 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso, ven
                 if not es_republicada and pasa_filtro_telegram(titulo_raw, precio_actual):
                     nuevas_detectadas.append((oid, titulo_safe, precio_safe, url_safe))
 
-        # Envío a Telegram con protección anti-flood (máximo 10 individuales por tipo)
+        # Envío a Telegram: solo cuentas vendidas / retiradas (con protección anti-flood)
         if len(vendidas_detectadas) > 10:
             enviar_telegram(
                 f"⚔️ <b>{len(vendidas_detectadas)} Cuentas Vendidas/Retiradas en {nombre}</b>\n"
@@ -470,37 +470,6 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso, ven
                     f"🆔 <b>ID:</b> <code>{oid}</code>\n"
                     f"🔗 <a href='{html.escape(url_raw)}'>Ver enlace original</a>"
                 )
-
-        if len(precios_detectados) > 10:
-            enviar_telegram(
-                f"💰 <b>{len(precios_detectados)} Cambios de Precio en {nombre}</b>\n"
-                f"Revisa la app web para ver el detalle."
-            )
-        else:
-            for oid, flecha, titulo_safe, p_ant_s, precio_safe, url_safe in precios_detectados:
-                enviar_telegram(
-                    f"{flecha} <b>de Precio ({nombre})</b>\n\n"
-                    f"📜 <b>Cuenta:</b> {titulo_safe}\n"
-                    f"💰 <b>Precio:</b> {html.escape(p_ant_s)} → <b>{precio_safe}</b>\n"
-                    f"🆔 <b>ID:</b> <code>{oid}</code>\n"
-                    f"🔗 <a href='{url_safe}'>Ver enlace</a>"
-                )
-
-        if len(nuevas_detectadas) > 10:
-            enviar_telegram(
-                f"🆕 <b>{len(nuevas_detectadas)} Cuentas Nuevas en {nombre}</b>\n"
-                f"Revisa la app web para ver el listado completo."
-            )
-        else:
-            for oid, titulo_safe, precio_safe, url_safe in nuevas_detectadas:
-                enviar_telegram(
-                    f"🆕 <b>Cuenta Nueva ({nombre})</b>\n\n"
-                    f"📜 <b>Cuenta:</b> {titulo_safe}\n"
-                    f"💰 <b>Precio:</b> {precio_safe}\n"
-                    f"🆔 <b>ID:</b> <code>{oid}</code>\n"
-                    f"🔗 <a href='{url_safe}'>Ver enlace</a>"
-                )
-                print(f"[{nombre}] ¡Alerta nueva! ID: {oid}")
 
     with open(archivo_db, "w", encoding="utf-8") as f:
         json.dump(ofertas_actuales, f, ensure_ascii=False, indent=4)
