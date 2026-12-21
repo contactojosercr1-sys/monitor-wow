@@ -33,10 +33,14 @@ jobs:
           CHAT_ID: ${{ secrets.CHAT_ID }}
         run: python monitor.py
 
-      - name: Guardar cambios en la base de datos JSON
+        - name: Guardar cambios en la base de datos JSON
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add wow_forever_ofertas.json
-          git commit -m "Actualizar registro de ofertas" || exit 0
-          git push
+          if [ -f "wow_forever_ofertas.json" ]; then
+            git config --local user.email "action@github.com"
+            git config --local user.name "GitHub Action"
+            git add wow_forever_ofertas.json
+            git commit -m "Actualizar registro de ofertas" || exit 0
+            git push
+          else
+            echo "El archivo JSON no se generó en este ciclo."
+          fi
