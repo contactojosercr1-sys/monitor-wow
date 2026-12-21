@@ -276,24 +276,27 @@
 
     .filters-row {
       display: grid;
-      grid-template-columns: 2fr repeat(5, 1fr);
+      grid-template-columns: 1fr 105px 105px 175px auto auto auto;
       gap: 10px;
+      align-items: center;
     }
 
     .filters-row-2 {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
+      align-items: center;
     }
 
     @media (max-width: 1120px) {
-      .filters-row { grid-template-columns: repeat(3, 1fr); }
+      .filters-row { grid-template-columns: 1fr 1fr 1fr; }
       .filters-row input[type="search"] { grid-column: 1 / -1; }
+      .filters-row-2 { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 620px) {
       .filters-row { grid-template-columns: 1fr 1fr; }
+      .filters-row-2 { grid-template-columns: 1fr 1fr; }
     }
 
     .filters-panel input,
@@ -309,9 +312,8 @@
     }
 
     .filters-row input,
-    .filters-row select { width: 100%; }
-
-    .price-input { width: 105px; }
+    .filters-row select,
+    .filters-row-2 select { width: 100%; }
 
     .toggle-label {
       display: inline-flex;
@@ -627,6 +629,20 @@
     <div class="filters-panel">
       <div class="filters-row">
         <input type="search" id="searchInput" placeholder="Buscar por título, montura, oro o ID..." aria-label="Buscar cuentas" />
+        <input type="number" id="minPriceInput" placeholder="Mín $" min="0" aria-label="Precio mínimo" />
+        <input type="number" id="maxPriceInput" placeholder="Máx $" min="0" aria-label="Precio máximo" />
+        <select id="typeOrSort" aria-label="Evento o orden">
+          <option value="all">Evento: Todos</option>
+        </select>
+        <label class="toggle-label">
+          <input type="checkbox" id="excludeNoiseChk" checked />
+          Sin servicios (&lt;$35)
+        </label>
+        <button class="btn" id="favOnlyBtn" type="button">★ Favoritos (<span id="favCount">0</span>)</button>
+        <button class="btn" id="clearFiltersBtn" type="button">Limpiar</button>
+      </div>
+
+      <div class="filters-row-2">
         <select id="classFilter" aria-label="Filtrar por clase">
           <option value="all">Clase: Todas</option>
           <option value="Warrior">Warrior</option>
@@ -669,20 +685,6 @@
           <option value="US">US / NA</option>
           <option value="EU">EU</option>
         </select>
-      </div>
-
-      <div class="filters-row-2">
-        <input type="number" id="minPriceInput" class="price-input" placeholder="Mín $" min="0" aria-label="Precio mínimo" />
-        <input type="number" id="maxPriceInput" class="price-input" placeholder="Máx $" min="0" aria-label="Precio máximo" />
-        <select id="typeOrSort" aria-label="Evento o orden">
-          <option value="all">Evento: Todos</option>
-        </select>
-        <label class="toggle-label">
-          <input type="checkbox" id="excludeNoiseChk" checked />
-          Excluir servicios (&lt;$35)
-        </label>
-        <button class="btn" id="favOnlyBtn" type="button">★ Favoritos (<span id="favCount">0</span>)</button>
-        <button class="btn" id="clearFiltersBtn" type="button">Limpiar</button>
       </div>
     </div>
 
