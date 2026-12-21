@@ -28,37 +28,47 @@ def escanear_paginas():
     ofertas_encontradas = {}
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        # Ocultamos la bandera de automatización para evitar el bloqueo de Cloudflare
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+        )
         context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            viewport={"width": 1366, "height": 768},
+            locale="en-US",
+        )
+        # Eliminamos la propiedad navigator.webdriver que delata a los bots
+        context.add_init_script(
+            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
         )
         page = context.new_page()
 
         for pagina in range(1, PAGINAS_A_REVISAR + 1):
-            url = (
-                f"{BASE_URL}?PageIndex={pagina}"
-                if pagina > 1
-                else BASE_URL
-            )
+            url = f"{BASE_URL}?PageIndex={pagina}" if pagina > 1 else BASE_URL
             print(f"Escaneando página {pagina}...")
 
             try:
-                page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                page.wait_for_timeout(4000)
+                page.goto(url, wait_until="networkidle", timeout=45000)
+                page.wait_for_timeout(5000)
 
-                enlaces = page.locator("a[href*='/wow-forever-account/']").all()
+                if pagina == 1:
+                    print(f"Título cargado: {page.title()}")
+
+                # Buscamos cualquier enlace que contenga un ID de oferta (ej. /305501482o/)
+                enlaces = page.locator("a[href*='o/']").all()
 
                 for enlace in enlaces:
                     href = enlace.get_attribute("href") or ""
-                    match = re.search(r"/(\d{8,10})o/", href)
+                    match = re.search(r"/(\d{7,11})o/", href)
                     if match:
                         oid = match.group(1)
                         titulo = enlace.inner_text().strip()
 
                         if (
                             oid not in ofertas_encontradas
-                            and len(titulo) > 10
-                            and "BUY NOW" not in titulo
+                            and len(titulo) > 8
+                            and "BUY NOW" not in titulo.upper()
                         ):
                             contenedor = enlace.locator("xpath=ancestor::div[3]")
                             texto_bloque = (
@@ -101,7 +111,7 @@ def monitorear():
 
     ofertas_actuales = escanear_paginas()
 
-    if len(ofertas_actuales) < 15:
+    if len(ofertas_actuales) < 10:
         print(
             f"Advertencia: Solo se detectaron {len(ofertas_actuales)} ofertas. Abortando."
         )
