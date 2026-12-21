@@ -373,6 +373,8 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso, ven
     print(f"✅ [{nombre}] Total cuentas activas leídas: {len(ofertas_actuales)}")
 
     alertas = []
+    vendidas_detectadas = []
+    precios_detectados = []
     nuevas_detectadas = []
     if ofertas_anteriores:
         # 1. Vendidas o retiradas
@@ -383,14 +385,7 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso, ven
                 url_raw = datos.get("url", "")
 
                 if pasa_filtro_telegram(titulo_raw, precio_raw):
-                    mensaje = (
-                        f"⚔️ <b>Cuenta Vendida / Retirada ({nombre})</b>\n\n"
-                        f"📜 <b>Cuenta:</b> {html.escape(titulo_raw)}\n"
-                        f"💰 <b>Precio:</b> {html.escape(precio_raw)}\n"
-                        f"🆔 <b>ID:</b> <code>{oid}</code>\n"
-                        f"🔗 <a href='{html.escape(url_raw)}'>Ver enlace original</a>"
-                    )
-                    enviar_telegram(mensaje)
+                    vendidas_detectadas.append((oid, titulo_raw, precio_raw, url_raw))
 
                 alertas.append(
                     {
@@ -405,7 +400,7 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso, ven
                 )
                 print(f"[{nombre}] ¡Alerta vendida! ID: {oid}")
 
-        # 2. Cambios de precio y cuentas nuevas / republicadas
+        # 2. Cambios de precio (mínimo $3 y >= 3% para evitar ruido de tasa de cambio) y nuevas/republicadas
         for oid, datos in ofertas_actuales.items():
             titulo_raw = datos.get("titulo", f"Cuenta #{oid}")
             precio_actual = datos.get("precio", "Ver enlace")
@@ -418,17 +413,18 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso, ven
                 precio_ant_str = ofertas_anteriores[oid].get("precio", "")
                 p_ant = parsear_precio(precio_ant_str)
                 p_act = parsear_precio(precio_actual)
-                if p_ant is not None and p_act is not None and abs(p_act - p_ant) >= 0.01:
+                if (
+                    p_ant is not None
+                    and p_act is not None
+                    and p_ant > 0
+                    and abs(p_act - p_ant) >= 3.0
+                    and (abs(p_act - p_ant) / p_ant) >= 0.03
+                ):
                     if pasa_filtro_telegram(titulo_raw, precio_actual):
                         flecha = "📉 Bajó" if p_act < p_ant else "📈 Subió"
-                        mensaje = (
-                            f"{flecha} <b>de Precio ({nombre})</b>\n\n"
-                            f"📜 <b>Cuenta:</b> {titulo_safe}\n"
-                            f"💰 <b>Precio:</b> {html.escape(precio_ant_str)} → <b>{precio_safe}</b>\n"
-                            f"🆔 <b>ID:</b> <code>{oid}</code>\n"
-                            f"🔗 <a href='{url_safe}'>Ver enlace</a>"
+                        precios_detectados.append(
+                            (oid, flecha, titulo_safe, precio_ant_str, precio_safe, url_safe)
                         )
-                        enviar_telegram(mensaje)
                     alertas.append(
                         {
                             "id": oid,
@@ -459,7 +455,37 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso, ven
                 if not es_republicada and pasa_filtro_telegram(titulo_raw, precio_actual):
                     nuevas_detectadas.append((oid, titulo_safe, precio_safe, url_safe))
 
-        # Evita flood en Telegram si aparecen muchas cuentas nuevas juntas
+        # Envío a Telegram con protección anti-flood (máximo 10 individuales por tipo)
+        if len(vendidas_detectadas) > 10:
+            enviar_telegram(
+                f"⚔️ <b>{len(vendidas_detectadas)} Cuentas Vendidas/Retiradas en {nombre}</b>\n"
+                f"Revisa la app web para ver el detalle."
+            )
+        else:
+            for oid, titulo_raw, precio_raw, url_raw in vendidas_detectadas:
+                enviar_telegram(
+                    f"⚔️ <b>Cuenta Vendida / Retirada ({nombre})</b>\n\n"
+                    f"📜 <b>Cuenta:</b> {html.escape(titulo_raw)}\n"
+                    f"💰 <b>Precio:</b> {html.escape(precio_raw)}\n"
+                    f"🆔 <b>ID:</b> <code>{oid}</code>\n"
+                    f"🔗 <a href='{html.escape(url_raw)}'>Ver enlace original</a>"
+                )
+
+        if len(precios_detectados) > 10:
+            enviar_telegram(
+                f"💰 <b>{len(precios_detectados)} Cambios de Precio en {nombre}</b>\n"
+                f"Revisa la app web para ver el detalle."
+            )
+        else:
+            for oid, flecha, titulo_safe, p_ant_s, precio_safe, url_safe in precios_detectados:
+                enviar_telegram(
+                    f"{flecha} <b>de Precio ({nombre})</b>\n\n"
+                    f"📜 <b>Cuenta:</b> {titulo_safe}\n"
+                    f"💰 <b>Precio:</b> {html.escape(p_ant_s)} → <b>{precio_safe}</b>\n"
+                    f"🆔 <b>ID:</b> <code>{oid}</code>\n"
+                    f"🔗 <a href='{url_safe}'>Ver enlace</a>"
+                )
+
         if len(nuevas_detectadas) > 10:
             enviar_telegram(
                 f"🆕 <b>{len(nuevas_detectadas)} Cuentas Nuevas en {nombre}</b>\n"
@@ -467,14 +493,13 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso, ven
             )
         else:
             for oid, titulo_safe, precio_safe, url_safe in nuevas_detectadas:
-                mensaje = (
+                enviar_telegram(
                     f"🆕 <b>Cuenta Nueva ({nombre})</b>\n\n"
                     f"📜 <b>Cuenta:</b> {titulo_safe}\n"
                     f"💰 <b>Precio:</b> {precio_safe}\n"
                     f"🆔 <b>ID:</b> <code>{oid}</code>\n"
                     f"🔗 <a href='{url_safe}'>Ver enlace</a>"
                 )
-                enviar_telegram(mensaje)
                 print(f"[{nombre}] ¡Alerta nueva! ID: {oid}")
 
     with open(archivo_db, "w", encoding="utf-8") as f:
