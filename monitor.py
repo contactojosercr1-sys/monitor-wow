@@ -1,7 +1,9 @@
 from datetime import datetime, timezone
+import html
 import json
 import os
 import re
+from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 import requests
 
@@ -10,13 +12,27 @@ CHAT_ID = os.environ.get("CHAT_ID")
 
 # URLs construidas por partes para evitar recortes al copiar
 DOMINIO_PA = "www." + "playerauctions" + ".com"
-BASE_URL = "https://" + DOMINIO_PA + "/wow-forever-account/"
-MAX_PAGINAS = 50  # Suficiente para cubrir las ~44 páginas (1,309+ cuentas)
-ARCHIVO_DB = "wow_forever_ofertas.json"
+BASE_URL_PA = "https://" + DOMINIO_PA + "/wow-forever-account/"
+MAX_PAGINAS_PA = 50  # Suficiente para cubrir las ~44 páginas (1,300+ cuentas)
+
+DOMINIO_FP = "funpay" + ".com"
+URL_FP = "https://" + DOMINIO_FP + "/en/lots/4784/"
+
+DOMINIO_G2G = "www." + "g2g" + ".com"
+BASE_URL_G2G = "https://" + DOMINIO_G2G + "/categories/wow-forever-accounts"
+MAX_PAGINAS_G2G = 30
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/125.0.0.0 Safari/537.36"
+)
+
 DOCS_DIR = "docs"
 ARCHIVO_NOTIFICACIONES = os.path.join(DOCS_DIR, "notificaciones.json")
 ARCHIVO_CATALOGO_WEB = os.path.join(DOCS_DIR, "catalogo.json")
 MAX_NOTIFICACIONES = 500
+
 
 def enviar_telegram(mensaje):
     if not TELEGRAM_TOKEN or not CHAT_ID:
@@ -30,7 +46,20 @@ def enviar_telegram(mensaje):
     except Exception as e:
         print(f"Error enviando a Telegram: {e}")
 
-def escanear_todas_las_paginas():
+
+def parsear_precio(precio_str):
+    if not precio_str:
+        return None
+    match = re.search(r"(\d+(?:,\d{3})*(?:\.\d{2})?)", str(precio_str))
+    if not match:
+        return None
+    try:
+        return float(match.group(1).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def escanear_playerauctions():
     ofertas_encontradas = {}
 
     with sync_playwright() as p:
@@ -39,7 +68,7 @@ def escanear_todas_las_paginas():
             args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
         )
         context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+            user_agent=USER_AGENT,
             viewport={"width": 1920, "height": 1080},
             locale="en-US",
         )
@@ -48,16 +77,16 @@ def escanear_todas_las_paginas():
         )
         page = context.new_page()
 
-        for pagina in range(1, MAX_PAGINAS + 1):
-            url = f"{BASE_URL}?PageIndex={pagina}" if pagina > 1 else BASE_URL
+        for pagina in range(1, MAX_PAGINAS_PA + 1):
+            url = f"{BASE_URL_PA}?PageIndex={pagina}" if pagina > 1 else BASE_URL_PA
 
             try:
                 page.goto(url, wait_until="domcontentloaded", timeout=45000)
                 page.wait_for_timeout(1800)
 
-                html = page.content()
+                html_content = page.content()
                 matches = re.findall(
-                    r'(/wow-forever-account/(\d{7,12})a!([^"\'?#]*))', html
+                    r'(/wow-forever-account/(\d{7,12})a!([^"\'?#]*))', html_content
                 )
 
                 nuevas_en_pagina = 0
@@ -90,31 +119,144 @@ def escanear_todas_las_paginas():
                             "titulo": titulo_limpio,
                             "precio": precio,
                             "url": f"https://{DOMINIO_PA}{ruta}",
+                            "fuente": "PlayerAuctions",
                         }
 
-                print(f"Página {pagina}: +{nuevas_en_pagina} cuentas (Acumulado: {len(ofertas_encontradas)})")
+                print(
+                    f"[PlayerAuctions] Página {pagina}: +{nuevas_en_pagina} cuentas (Acumulado: {len(ofertas_encontradas)})"
+                )
 
-                # Si una página ya no trae cuentas nuevas, llegamos al final del catálogo
                 if nuevas_en_pagina == 0:
-                    print("Fin del listado alcanzado.")
+                    print("[PlayerAuctions] Fin del listado alcanzado.")
                     break
 
             except Exception as e:
-                print(f"Error en página {pagina}: {e}")
+                print(f"[PlayerAuctions] Error en página {pagina}: {e}")
 
         browser.close()
     return ofertas_encontradas
 
-def parsear_precio(precio_str):
-    if not precio_str:
-        return None
-    match = re.search(r"(\d+(?:,\d{3})*(?:\.\d{2})?)", str(precio_str))
-    if not match:
-        return None
+
+def escanear_funpay():
+    ofertas_encontradas = {}
+    headers = {"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"}
+    cookies = {"cy": "usd"}
+
     try:
-        return float(match.group(1).replace(",", ""))
-    except ValueError:
-        return None
+        resp = requests.get(URL_FP, headers=headers, cookies=cookies, timeout=30)
+        resp.raise_for_status()
+    except Exception as e:
+        print(f"[FunPay] Error descargando listado: {e}")
+        return ofertas_encontradas
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    for item in soup.select("a.tc-item"):
+        href = item.get("href", "")
+        id_match = re.search(r"id=(\d+)", href)
+        if not id_match:
+            continue
+        oid = id_match.group(1)
+
+        desc_el = item.select_one(".tc-desc-text")
+        server_el = item.select_one(".tc-server")
+        side_el = item.select_one(".tc-side")
+        price_el = item.select_one(".tc-price")
+
+        desc = desc_el.get_text(" ", strip=True) if desc_el else f"Oferta FunPay #{oid}"
+        prefijos = [
+            el.get_text(" ", strip=True)
+            for el in (server_el, side_el)
+            if el and el.get_text(strip=True)
+        ]
+        titulo = f"[{' | '.join(prefijos)}] {desc}" if prefijos else desc
+
+        precio = "Ver enlace"
+        if price_el:
+            raw_price = price_el.get_text(" ", strip=True)
+            p_match = re.search(r"(\d+(?:[.,]\d+)?)", raw_price)
+            if p_match:
+                unit_el = price_el.select_one(".unit")
+                simbolo = unit_el.get_text(strip=True) if unit_el else "$"
+                precio = f"${p_match.group(1)}" if simbolo == "$" else f"{p_match.group(1)} {simbolo}"
+
+        url = href if href.startswith("http") else f"https://{DOMINIO_FP}{href}"
+        ofertas_encontradas[oid] = {
+            "titulo": titulo,
+            "precio": precio,
+            "url": url,
+            "fuente": "FunPay",
+        }
+
+    print(f"[FunPay] Total cuentas leídas: {len(ofertas_encontradas)}")
+    return ofertas_encontradas
+
+
+def escanear_g2g():
+    ofertas_encontradas = {}
+    headers = {"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"}
+    cookies = {
+        "g2g_regional": json.dumps(
+            {"country": "US", "language": "en", "currency": "USD"}
+        )
+    }
+
+    for pagina in range(1, MAX_PAGINAS_G2G + 1):
+        url = f"{BASE_URL_G2G}?page={pagina}" if pagina > 1 else BASE_URL_G2G
+        try:
+            resp = requests.get(url, headers=headers, cookies=cookies, timeout=30)
+            resp.raise_for_status()
+        except Exception as e:
+            print(f"[G2G] Error en página {pagina}: {e}")
+            break
+
+        soup = BeautifulSoup(resp.text, "html.parser")
+        cards = soup.select('div[role="group"][aria-label="Product Card"]')
+        nuevas_en_pagina = 0
+
+        for card in cards:
+            link_el = card.select_one('a[href*="/offer/"]')
+            if not link_el:
+                continue
+            href = link_el.get("href", "")
+            id_match = re.search(r"/offer/(G[A-Z0-9]+)", href)
+            if not id_match:
+                continue
+            oid = id_match.group(1)
+
+            if oid in ofertas_encontradas:
+                continue
+
+            nuevas_en_pagina += 1
+            title_el = card.select_one("span.line-clamp-2")
+            if title_el and title_el.get_text(strip=True):
+                titulo = title_el.get_text(" ", strip=True)
+            else:
+                aria = link_el.get("aria-label", "")
+                titulo = re.sub(r"^View\s+", "", aria).strip() or f"Oferta G2G #{oid}"
+
+            precio = "Ver enlace"
+            price_el = card.select_one("span.text-base.font-bold")
+            if price_el:
+                p_text = price_el.get_text(strip=True)
+                if re.search(r"\d", p_text):
+                    precio = f"${p_text}"
+
+            full_url = href if href.startswith("http") else f"https://{DOMINIO_G2G}{href}"
+            ofertas_encontradas[oid] = {
+                "titulo": html.unescape(titulo),
+                "precio": precio,
+                "url": full_url,
+                "fuente": "G2G",
+            }
+
+        print(
+            f"[G2G] Página {pagina}: +{nuevas_en_pagina} cuentas (Acumulado: {len(ofertas_encontradas)})"
+        )
+        if nuevas_en_pagina == 0:
+            print("[G2G] Fin del listado alcanzado.")
+            break
+
+    return ofertas_encontradas
 
 
 def guardar_notificaciones(nuevas_alertas):
@@ -134,24 +276,29 @@ def guardar_notificaciones(nuevas_alertas):
         json.dump(actualizado, f, ensure_ascii=False, indent=2)
 
 
-def guardar_catalogo_web(ofertas_actuales, ahora_iso):
+def guardar_catalogo_web(catalogo_por_fuente, ahora_iso):
     os.makedirs(DOCS_DIR, exist_ok=True)
     lista_ofertas = []
-    for oid, datos in ofertas_actuales.items():
-        lista_ofertas.append(
-            {
-                "id": oid,
-                "fuente": datos.get("fuente", "PlayerAuctions"),
-                "titulo": datos.get("titulo", ""),
-                "precio": datos.get("precio", "Ver enlace"),
-                "precio_num": parsear_precio(datos.get("precio")),
-                "url": datos.get("url", ""),
-            }
-        )
+    fuentes_activas = []
+
+    for fuente, ofertas in catalogo_por_fuente.items():
+        if ofertas:
+            fuentes_activas.append(fuente)
+        for oid, datos in ofertas.items():
+            lista_ofertas.append(
+                {
+                    "id": oid,
+                    "fuente": datos.get("fuente", fuente),
+                    "titulo": datos.get("titulo", ""),
+                    "precio": datos.get("precio", "Ver enlace"),
+                    "precio_num": parsear_precio(datos.get("precio")),
+                    "url": datos.get("url", ""),
+                }
+            )
 
     payload = {
         "ultima_actualizacion": ahora_iso,
-        "fuentes": sorted({item["fuente"] for item in lista_ofertas}) or ["PlayerAuctions"],
+        "fuentes": fuentes_activas or ["PlayerAuctions", "FunPay", "G2G"],
         "total": len(lista_ofertas),
         "ofertas": lista_ofertas,
     }
@@ -159,46 +306,49 @@ def guardar_catalogo_web(ofertas_actuales, ahora_iso):
         json.dump(payload, f, ensure_ascii=False)
 
 
-def monitorear():
-    if os.path.exists(ARCHIVO_DB):
-        with open(ARCHIVO_DB, "r", encoding="utf-8") as f:
+def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso):
+    if os.path.exists(archivo_db):
+        with open(archivo_db, "r", encoding="utf-8") as f:
             ofertas_anteriores = json.load(f)
     else:
         ofertas_anteriores = {}
 
-    ofertas_actuales = escanear_todas_las_paginas()
+    ofertas_actuales = escanear_fn()
 
-    # Seguro anti-fallos: si detecta menos del 80% de las ofertas anteriores, aborta para evitar falsas alarmas
+    # Seguro anti-fallos: si detecta menos del 80% de las ofertas anteriores, aborta esa fuente
     if ofertas_anteriores and len(ofertas_actuales) < len(ofertas_anteriores) * 0.8:
         print(
-            f"Advertencia: Escaneo incompleto ({len(ofertas_actuales)} vs {len(ofertas_anteriores)}). Abortando para evitar falsas alertas."
+            f"[{nombre}] Advertencia: Escaneo incompleto ({len(ofertas_actuales)} vs {len(ofertas_anteriores)}). Abortando fuente."
         )
-        return
+        return ofertas_anteriores, []
 
-    if len(ofertas_actuales) < 50:
-        print(f"Advertencia: Muy pocas ofertas detectadas ({len(ofertas_actuales)}). Abortando.")
-        return
+    if len(ofertas_actuales) < min_ofertas:
+        print(
+            f"[{nombre}] Advertencia: Muy pocas ofertas detectadas ({len(ofertas_actuales)}). Abortando fuente."
+        )
+        return ofertas_anteriores, []
 
-    print(f"✅ Total cuentas activas leídas: {len(ofertas_actuales)}")
+    print(f"✅ [{nombre}] Total cuentas activas leídas: {len(ofertas_actuales)}")
 
-    ahora_iso = datetime.now(timezone.utc).isoformat()
-    nuevas_alertas = []
-
+    alertas = []
     if ofertas_anteriores:
         for oid, datos in ofertas_anteriores.items():
             if oid not in ofertas_actuales:
+                titulo_safe = html.escape(datos.get("titulo", f"Cuenta #{oid}"))
+                precio_safe = html.escape(datos.get("precio", "Ver enlace"))
+                url_safe = html.escape(datos.get("url", ""))
                 mensaje = (
-                    f"⚔️ <b>Cuenta de WoW Forever Vendida / Retirada</b>\n\n"
-                    f"📜 <b>Cuenta:</b> {datos['titulo']}\n"
-                    f"💰 <b>Precio:</b> {datos['precio']}\n"
+                    f"⚔️ <b>Cuenta de WoW Forever Vendida / Retirada ({nombre})</b>\n\n"
+                    f"📜 <b>Cuenta:</b> {titulo_safe}\n"
+                    f"💰 <b>Precio:</b> {precio_safe}\n"
                     f"🆔 <b>ID:</b> <code>{oid}</code>\n"
-                    f"🔗 <a href='{datos['url']}'>Ver enlace original</a>"
+                    f"🔗 <a href='{url_safe}'>Ver enlace original</a>"
                 )
                 enviar_telegram(mensaje)
-                nuevas_alertas.append(
+                alertas.append(
                     {
                         "id": oid,
-                        "fuente": datos.get("fuente", "PlayerAuctions"),
+                        "fuente": nombre,
                         "tipo": "vendida",
                         "titulo": datos.get("titulo", f"Cuenta #{oid}"),
                         "precio": datos.get("precio", "Ver enlace"),
@@ -206,19 +356,37 @@ def monitorear():
                         "fecha": ahora_iso,
                     }
                 )
-                print(f"¡Alerta enviada! ID: {oid}")
+                print(f"[{nombre}] ¡Alerta enviada! ID: {oid}")
 
-    with open(ARCHIVO_DB, "w", encoding="utf-8") as f:
+    with open(archivo_db, "w", encoding="utf-8") as f:
         json.dump(ofertas_actuales, f, ensure_ascii=False, indent=4)
 
-    if nuevas_alertas:
-        guardar_notificaciones(nuevas_alertas)
+    return ofertas_actuales, alertas
+
+
+def monitorear():
+    ahora_iso = datetime.now(timezone.utc).isoformat()
+    fuentes_config = [
+        ("PlayerAuctions", "wow_forever_ofertas.json", escanear_playerauctions, 50),
+        ("FunPay", "funpay_ofertas.json", escanear_funpay, 10),
+        ("G2G", "g2g_ofertas.json", escanear_g2g, 10),
+    ]
+
+    catalogo_por_fuente = {}
+    todas_las_alertas = []
+
+    for nombre, archivo_db, fn, min_ofertas in fuentes_config:
+        ofertas, alertas = procesar_fuente(nombre, archivo_db, fn, min_ofertas, ahora_iso)
+        catalogo_por_fuente[nombre] = ofertas
+        todas_las_alertas.extend(alertas)
+
+    if todas_las_alertas:
+        guardar_notificaciones(todas_las_alertas)
     elif not os.path.exists(ARCHIVO_NOTIFICACIONES):
         guardar_notificaciones([])
 
-    guardar_catalogo_web(ofertas_actuales, ahora_iso)
+    guardar_catalogo_web(catalogo_por_fuente, ahora_iso)
+
 
 if __name__ == "__main__":
     monitorear()
-
-

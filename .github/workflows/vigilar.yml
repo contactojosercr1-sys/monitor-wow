@@ -23,7 +23,7 @@ jobs:
 
       - name: Instalar dependencias
         run: |
-          pip install playwright requests
+          pip install playwright requests beautifulsoup4
           playwright install chromium
           playwright install-deps chromium
 
@@ -38,7 +38,7 @@ jobs:
           if [ -f "wow_forever_ofertas.json" ]; then
             git config --local user.email "action@github.com"
             git config --local user.name "GitHub Action"
-            git add wow_forever_ofertas.json docs/catalogo.json docs/notificaciones.json
+            git add wow_forever_ofertas.json funpay_ofertas.json g2g_ofertas.json docs/catalogo.json docs/notificaciones.json
             git commit -m "Actualizar registro de ofertas" || exit 0
             git pull --rebase origin main
             git push
