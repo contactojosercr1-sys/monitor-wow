@@ -7,9 +7,10 @@ import requests
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 CHAT_ID = os.environ.get("CHAT_ID")
 
-BASE_URL = "https://playerauctions.com/wow-forever-account/"
+BASE_URL = f"https://www.playerauctions.com/wow-forever-account/"
 PAGINAS_A_REVISAR = 3
 ARCHIVO_DB = "wow_forever_ofertas.json"
+
 
 def enviar_telegram(mensaje):
     if not TELEGRAM_TOKEN or not CHAT_ID:
@@ -22,17 +23,22 @@ def enviar_telegram(mensaje):
     except Exception as e:
         print(f"Error enviando a Telegram: {e}")
 
+
 def escanear_paginas():
     ofertas_encontradas = {}
 
     with sync_playwright() as p:
         browser = p.chromium.launch(
             headless=True,
-            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+            args=[
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+            ],
         )
         context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-            viewport={"width": 1366, "height": 768},
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+            viewport={"width": 1920, "height": 1080},
             locale="en-US",
         )
         context.add_init_script(
@@ -45,64 +51,76 @@ def escanear_paginas():
             print(f"Escaneando página {pagina}...")
 
             try:
-                page.goto(url, wait_until="domcontentloaded", timeout=45000)
-                # Hacemos scroll hacia abajo para activar la carga de los anuncios
-                page.mouse.wheel(0, 1500)
-                page.wait_for_timeout(5000)
+                page.goto(url, wait_until="networkidle", timeout=60000)
+                # Esperamos específicamente a que aparezca algún precio ($) o tarjeta de oferta
+                try:
+                    page.wait_for_selector("text=/\\$\\s*\\d+/", timeout=15000)
+                except Exception:
+                    pass
 
-                enlaces = page.locator("a").all()
-                enlaces_muestra = []
+                page.mouse.wheel(0, 2000)
+                page.wait_for_timeout(3000)
 
-                for enlace in enlaces:
-                    href = enlace.get_attribute("href") or ""
-                    texto = enlace.inner_text().strip()
+                # Buscamos en todo el HTML de la página cualquier enlace con formato de oferta
+                html_completo = page.content()
+                # Capturamos rutas de ofertas tipo /wow-forever-account/123456789o/titulo-de-cuenta/
+                rutas = re.findall(
+                    r'href="(/wow-forever-account/(\d{7,12})o/[^"]+)"',
+                    html_completo,
+                )
 
-                    # Guardamos algunos enlaces largos para diagnóstico si hace falta
-                    if "/wow-forever-account/" in href and len(enlaces_muestra) < 5:
-                        enlaces_muestra.append(f"{href} -> {texto[:30]}")
+                for ruta, oid in rutas:
+                    if oid not in ofertas_encontradas:
+                        # Extraemos el título limpio desde la propia URL de la oferta
+                        partes = ruta.strip("/").split("/")
+                        titulo_slug = (
+                            partes[-1].replace("-", " ").title()
+                            if len(partes) > 2
+                            else f"Cuenta WoW Forever #{oid}"
+                        )
 
-                    # Buscamos cualquier enlace de oferta (suelen terminar en /NUMEROo/ o contener -o- o /offer/)
-                    match = re.search(r"[/\-](\d{7,12})o(?:[/\?]|$)", href)
-                    if match:
-                        oid = match.group(1)
-                        if (
-                            oid not in ofertas_encontradas
-                            and len(texto) > 8
-                            and "BUY NOW" not in texto.upper()
-                        ):
-                            contenedor = enlace.locator("xpath=ancestor::div[3]")
-                            texto_bloque = (
-                                contenedor.inner_text()
-                                if contenedor.count() > 0
-                                else ""
-                            )
-                            precio_match = re.search(
-                                r"\$\s*(\d+(?:\.\d{2})?)", texto_bloque
-                            )
-                            precio = (
-                                f"${precio_match.group(1)}"
-                                if precio_match
-                                else "Precio no detectado"
-                            )
+                        # Intentamos localizar el precio cercano a ese ID en la página
+                        precio = "Ver enlace"
+                        try:
+                            el = page.locator(f"a[href*='{oid}o']").first
+                            if el.count() > 0:
+                                bloque = el.locator(
+                                    "xpath=ancestor::div[3]"
+                                ).inner_text()
+                                p_match = re.search(
+                                    r"\$\s*(\d+(?:,\d{3})*(?:\.\d{2})?)",
+                                    bloque,
+                                )
+                                if p_match:
+                                    precio = f"${p_match.group(1)}"
+                        except Exception:
+                            pass
 
-                            ofertas_encontradas[oid] = {
-                                "titulo": texto.replace("\n", " "),
-                                "precio": precio,
-                                "url": (
-                                    f"https://www.playerauctions.com{href}"
-                                    if href.startswith("/")
-                                    else href
-                                ),
-                            }
+                        ofertas_encontradas[oid] = {
+                            "titulo": titulo_slug,
+                            "precio": precio,
+                            "url": "".join(
+                                [
+                                    "https://",
+                                    "www.playerauctions",
+                                    f".com{ruta}",
+                                ]
+                            ),
+                        }
 
                 if pagina == 1 and not ofertas_encontradas:
-                    print("Muestra de enlaces encontrados en pág 1:", enlaces_muestra)
+                    texto_visible = page.locator("body").inner_text()[:400]
+                    print(
+                        "Texto visible en pág 1:",
+                        texto_visible.replace("\n", " "),
+                    )
 
             except Exception as e:
                 print(f"Error en página {pagina}: {e}")
 
         browser.close()
     return ofertas_encontradas
+
 
 def monitorear():
     if os.path.exists(ARCHIVO_DB):
@@ -126,7 +144,7 @@ def monitorear():
             if oid not in ofertas_actuales:
                 mensaje = (
                     f"⚔️ <b>Cuenta de WoW Forever Vendida / Retirada</b>\n\n"
-                    f"📜 <b>Título:</b> {datos['titulo']}\n"
+                    f"📜 <b>Cuenta:</b> {datos['titulo']}\n"
                     f"💰 <b>Precio:</b> {datos['precio']}\n"
                     f"🆔 <b>ID:</b> <code>{oid}</code>\n"
                     f"🔗 <a href='{datos['url']}'>Ver enlace original</a>"
@@ -137,6 +155,6 @@ def monitorear():
     with open(ARCHIVO_DB, "w", encoding="utf-8") as f:
         json.dump(ofertas_actuales, f, ensure_ascii=False, indent=4)
 
+
 if __name__ == "__main__":
     monitorear()
-
