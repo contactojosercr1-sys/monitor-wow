@@ -511,6 +511,63 @@
       color: var(--muted);
     }
 
+    /* Class Price Guide */
+    .class-price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .class-price-card {
+      background: linear-gradient(180deg, rgba(20, 28, 43, 0.9), rgba(14, 19, 31, 0.98));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .class-price-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .class-price-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .class-price-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .class-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .class-price-row .lbl { color: var(--muted); }
+    .class-price-row .val { font-weight: 700; color: var(--text); }
+    .class-price-row.highlight {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .class-price-row.highlight .val { color: var(--gold); }
+
     /* Cards & Timeline */
     .date-group-title {
       font-size: 0.78rem;
@@ -756,6 +813,9 @@
         <button class="tab" data-tab="bestsellers" type="button" role="tab">
           Más vendidas del día <span class="tab-count mono" id="tabDailyCount">0</span>
         </button>
+        <button class="tab" data-tab="classprices" type="button" role="tab">
+          Precios por Clase
+        </button>
         <button class="tab" data-tab="catalog" type="button" role="tab">
           Catálogo activo <span class="tab-count mono" id="tabCatalogCount">0</span>
         </button>
@@ -809,6 +869,7 @@
 
     <main id="alertsView"></main>
     <main id="bestsellersView" class="hidden"></main>
+    <main id="classpricesView" class="hidden"></main>
     <main id="catalogView" class="hidden"></main>
     <div id="pagination" class="pagination hidden"></div>
   </div>
@@ -828,15 +889,15 @@
     ];
 
     const CLASSES = [
-      { name: "Warrior", regex: /\bwarrior\b|\bwar\b/i },
-      { name: "Paladin", regex: /\bpaladin\b|\bpala\b|\bret\b|\bholy\s*pal/i },
-      { name: "Hunter", regex: /\bhunter\b|\bhunt\b/i },
-      { name: "Rogue", regex: /\brogue\b/i },
-      { name: "Priest", regex: /\bpriest\b/i },
-      { name: "Shaman", regex: /\bshaman\b|\bsham\b/i },
-      { name: "Mage", regex: /\bmage\b/i },
-      { name: "Warlock", regex: /\bwarlock\b|\block\b/i },
-      { name: "Druid", regex: /\bdruid\b/i },
+      { name: "Warrior", es: "Guerrero", regex: /\bwarrior\b|\bwar\b/i },
+      { name: "Paladin", es: "Paladín", regex: /\bpaladin\b|\bpala\b|\bret\b|\bholy\s*pal/i },
+      { name: "Hunter", es: "Cazador", regex: /\bhunter\b|\bhunt\b/i },
+      { name: "Rogue", es: "Pícaro", regex: /\brogue\b/i },
+      { name: "Priest", es: "Sacerdote", regex: /\bpriest\b/i },
+      { name: "Shaman", es: "Chamán", regex: /\bshaman\b|\bsham\b/i },
+      { name: "Mage", es: "Mago", regex: /\bmage\b/i },
+      { name: "Warlock", es: "Brujo", regex: /\bwarlock\b|\block\b/i },
+      { name: "Druid", es: "Druida", regex: /\bdruid\b/i },
     ];
 
     const BRACKETS = [
@@ -1038,6 +1099,10 @@
           if (state.dailyPeriod === "24h" && !isLast24h(item.fecha)) return false;
           return matchesFilters(item, false);
         });
+      }
+
+      if (mode === "classprices") {
+        return state.catalog.filter((item) => matchesFilters(item, false));
       }
 
       const isAlerts = mode === "alerts";
@@ -1360,9 +1425,92 @@
       }
     }
 
+    function calcStats(items) {
+      const prices = items.map((i) => i._price).filter((p) => p !== null && p > 0);
+      if (!prices.length) return { count: items.length, priced: 0, avg: null, min: null, max: null };
+      const sum = prices.reduce((a, b) => a + b, 0);
+      return {
+        count: items.length,
+        priced: prices.length,
+        avg: Math.round(sum / prices.length),
+        min: Math.round(Math.min(...prices)),
+        max: Math.round(Math.max(...prices)),
+      };
+    }
+
+    function renderClassPrices(filteredCatalog) {
+      const container = $("classpricesView");
+      const soldFiltered = state.alerts.filter(
+        (i) => (i.tipo || "vendida") === "vendida" && matchesFilters(i, false)
+      );
+
+      const cards = CLASSES.map((c) => {
+        const soldItems = soldFiltered.filter((i) => i._wow.cls === c.name);
+        const marketItems = filteredCatalog.filter((i) => i._wow.cls === c.name);
+        const sStats = calcStats(soldItems);
+        const mStats = calcStats(marketItems);
+
+        const suggested = sStats.avg ?? mStats.avg;
+        const suggestedLabel = sStats.avg
+          ? `$${sStats.avg} (base: ventas)`
+          : mStats.avg
+            ? `$${mStats.avg} (base: mercado)`
+            : "Sin datos";
+
+        return {
+          c,
+          sStats,
+          mStats,
+          suggested: suggested ?? 0,
+          suggestedLabel,
+        };
+      }).sort((a, b) => b.sStats.count - a.sStats.count || b.mStats.count - a.mStats.count);
+
+      container.innerHTML = `
+        <div class="daily-controls">
+          <div>
+            <strong style="font-size:1.02rem;">Guía de precios por clase (Referencia para publicar)</strong>
+            <p class="subtitle" style="margin-top:2px;">Compara en cuánto se están vendiendo vs. en cuánto están publicadas actualmente. Usa los filtros de arriba (Nivel 60, Horde/Alliance, etc.) para afinar tu precio.</p>
+          </div>
+        </div>
+        <div class="class-price-grid">
+          ${cards.map(({ c, sStats, mStats, suggestedLabel }) => `
+            <article class="class-price-card">
+              <div class="class-price-head">
+                <div class="class-price-name">
+                  <span class="badge cls-${c.name.toLowerCase()}">${escapeHtml(c.name)}</span>
+                  <span style="color:var(--muted);font-size:0.86rem;font-weight:500;">${escapeHtml(c.es)}</span>
+                </div>
+                <span class="mono" style="font-size:0.76rem;color:var(--muted);">${mStats.count} activas</span>
+              </div>
+              <div class="class-price-rows">
+                <div class="class-price-row highlight">
+                  <span class="lbl">Precio sugerido</span>
+                  <span class="val mono">${escapeHtml(suggestedLabel)}</span>
+                </div>
+                <div class="class-price-row">
+                  <span class="lbl">Promedio vendidas (${sStats.count})</span>
+                  <span class="val mono">${sStats.avg !== null ? `$${sStats.avg}` : "Sin ventas aún"}</span>
+                </div>
+                <div class="class-price-row">
+                  <span class="lbl">Promedio en mercado</span>
+                  <span class="val mono">${mStats.avg !== null ? `$${mStats.avg}` : "—"}</span>
+                </div>
+                <div class="class-price-row">
+                  <span class="lbl">Rango publicado</span>
+                  <span class="val mono">${mStats.min !== null ? `$${mStats.min} – $${mStats.max}` : "—"}</span>
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
     function render() {
       $("alertsView").classList.toggle("hidden", state.tab !== "alerts");
       $("bestsellersView").classList.toggle("hidden", state.tab !== "bestsellers");
+      $("classpricesView").classList.toggle("hidden", state.tab !== "classprices");
       $("catalogView").classList.toggle("hidden", state.tab !== "catalog");
 
       renderSourceChips();
@@ -1375,6 +1523,9 @@
       } else if (state.tab === "bestsellers") {
         $("pagination").classList.add("hidden");
         renderBestsellers(list);
+      } else if (state.tab === "classprices") {
+        $("pagination").classList.add("hidden");
+        renderClassPrices(list);
       } else {
         renderCatalog(list);
       }
