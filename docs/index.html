@@ -564,7 +564,6 @@
       </div>
 
       <div class="topbar-right">
-        <span class="status-pill" id="actionsUsagePill" title="Ejecuciones recientes en GitHub Actions">Actions: cargando...</span>
         <span class="status-pill mono" id="countdownPill" title="Cuenta regresiva al próximo ciclo programado (:00 y :35 UTC)">Próximo: --:--</span>
         <span class="status-pill"><span class="dot-live"></span><span id="lastUpdate">Cargando datos...</span></span>
       </div>
@@ -1510,38 +1509,6 @@
       }
     }
 
-    async function loadActionsUsage() {
-      const pill = $("actionsUsagePill");
-      try {
-        const res = await fetch(
-          "https://api.github.com/repos/contactojosercr1-sys/monitor-wow/actions/workflows/vigilar.yml/runs?per_page=30"
-        );
-        if (!res.ok) {
-          pill.textContent = "Actions: Repo público (Gratis)";
-          return;
-        }
-        const data = await res.json();
-        const runs = Array.isArray(data.workflow_runs) ? data.workflow_runs : [];
-        const todayStr = new Date().toDateString();
-        const runsToday = runs.filter((r) => new Date(r.created_at).toDateString() === todayStr).length;
-
-        let lastDur = "";
-        const completed = runs.find((r) => r.status === "completed" && r.run_started_at && r.updated_at);
-        if (completed) {
-          const secs = Math.max(1, Math.round((new Date(completed.updated_at) - new Date(completed.run_started_at)) / 1000));
-          const mins = Math.floor(secs / 60);
-          const rem = secs % 60;
-          lastDur = mins > 0 ? `${mins}m ${rem}s` : `${secs}s`;
-        }
-
-        pill.textContent = lastDur
-          ? `Actions: ${runsToday} hoy · ${lastDur} · Gratis`
-          : `Actions: ${runsToday} hoy · Gratis`;
-      } catch {
-        pill.textContent = "Actions: Repo público (Gratis)";
-      }
-    }
-
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
@@ -1645,7 +1612,6 @@
     }
 
     loadData();
-    loadActionsUsage();
     updateCountdown();
     setInterval(updateCountdown, 1000);
     setInterval(loadData, 180000);
