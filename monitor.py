@@ -7,7 +7,7 @@ import requests
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 CHAT_ID = os.environ.get("CHAT_ID")
 
-BASE_URL = "https://playerauctions.com"
+BASE_URL = "https://www.playerauctions.com/wow-forever-account/"
 PAGINAS_A_REVISAR = 3
 ARCHIVO_DB = "wow_forever_ofertas.json"
 
@@ -16,7 +16,7 @@ def enviar_telegram(mensaje):
     if not TELEGRAM_TOKEN or not CHAT_ID:
         print("Faltan credenciales de Telegram.")
         return
-    url = f"https://telegram.org{TELEGRAM_TOKEN}/sendMessage"
+    url = f"api.telegram.org8932271966:AAErAXv0Sah-Go0fXArrA-k-g6c_e1j6Jc8/sendMessage"
     payload = {"chat_id": CHAT_ID, "text": mensaje, "parse_mode": "HTML"}
     try:
         requests.post(url, data=payload, timeout=10)
@@ -90,7 +90,7 @@ def escanear_paginas():
                                 "titulo": titulo.replace("\n", " "),
                                 "precio": precio,
                                 "url": (
-                                    f"https://playerauctions.com{href}"
+                                    f"https://www.playerauctions.com{href}"
                                     if href.startswith("/")
                                     else href
                                 ),
