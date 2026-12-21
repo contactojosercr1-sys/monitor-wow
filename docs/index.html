@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor WoW — Alertas y Catálogo</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2333;
+      --border: #253147;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    button.btn:hover {
+      border-color: var(--gold);
+      background: #202b3e;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .stat-value.gold { color: var(--gold); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .tab-count {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .controls input,
+    .controls select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .controls input {
+      flex: 1 1 260px;
+    }
+
+    .controls input:focus,
+    .controls select:focus {
+      border-color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .card:hover {
+      border-color: #364766;
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-vendida { background: var(--red-soft); color: var(--red); }
+    .badge-precio { background: var(--gold-soft); color: var(--gold); }
+    .badge-nueva { background: var(--green-soft); color: var(--green); }
+    .badge-fuente { background: var(--blue-soft); color: var(--blue); }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .price {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    a.link {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.link:hover { text-decoration: underline; }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">⚔️</div>
+        <div>
+          <h1>Monitor WoW</h1>
+          <div class="subtitle">Seguimiento de cuentas y alertas en tiempo real</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill" id="lastUpdate">Actualización: cargando...</span>
+        <button class="btn" id="refreshBtn" type="button">↻ Recargar</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Notificaciones</div>
+        <div class="stat-value gold" id="statAlerts">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cuentas activas</div>
+        <div class="stat-value" id="statCatalog">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Páginas monitoreadas</div>
+        <div class="stat-value" id="statSources">1</div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="alerts" type="button">
+        Notificaciones <span class="tab-count" id="tabAlertsCount">0</span>
+      </button>
+      <button class="tab" data-tab="catalog" type="button">
+        Catálogo activo <span class="tab-count" id="tabCatalogCount">0</span>
+      </button>
+    </div>
+
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Buscar por título, clase, nivel o ID..." />
+      <select id="sourceFilter">
+        <option value="all">Todas las páginas</option>
+      </select>
+      <select id="sortSelect">
+        <option value="default">Orden por defecto</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+      </select>
+    </div>
+
+    <main id="alertsView"></main>
+    <main id="catalogView" class="hidden"></main>
+    <div id="pagination" class="pagination hidden"></div>
+  </div>
+
+  <script>
+    const state = {
+      tab: "alerts",
+      alerts: [],
+      catalog: [],
+      sources: [],
+      search: "",
+      source: "all",
+      sort: "default",
+      page: 1,
+      perPage: 60,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "Sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString("es-ES", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    function badgeForType(tipo) {
+      if (tipo === "precio") return '<span class="badge badge-precio">Cambio de precio</span>';
+      if (tipo === "nueva") return '<span class="badge badge-nueva">Nueva</span>';
+      return '<span class="badge badge-vendida">Vendida / Retirada</span>';
+    }
+
+    function filterAndSort(items, isAlerts) {
+      const q = state.search.trim().toLowerCase();
+      let list = items.filter((item) => {
+        if (state.source !== "all" && (item.fuente || "PlayerAuctions") !== state.source) {
+          return false;
+        }
+        if (!q) return true;
+        return (
+          (item.titulo || "").toLowerCase().includes(q) ||
+          String(item.id || "").toLowerCase().includes(q) ||
+          (item.precio || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (state.sort !== "default") {
+        list = [...list].sort((a, b) => {
+          const pa = typeof a.precio_num === "number" ? a.precio_num : parseFloat(String(a.precio || "").replace(/[^0-9.]/g, "")) || Infinity;
+          const pb = typeof b.precio_num === "number" ? b.precio_num : parseFloat(String(b.precio || "").replace(/[^0-9.]/g, "")) || Infinity;
+          return state.sort === "price-asc" ? pa - pb : pb - pa;
+        });
+      } else if (isAlerts) {
+        list = [...list];
+      }
+
+      return list;
+    }
+
+    function renderAlerts() {
+      const container = $("alertsView");
+      const list = filterAndSort(state.alerts, true);
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty">
+            <strong>Todavía no hay notificaciones registradas.</strong><br/>
+            Cuando el monitor detecte una cuenta vendida o retirada, aparecerá aquí automáticamente.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="grid">${list.map((item) => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              ${badgeForType(item.tipo)}
+              <span class="badge badge-fuente">${escapeHtml(item.fuente || "PlayerAuctions")}</span>
+            </div>
+            <h2 class="card-title" style="margin-top: 10px;">${escapeHtml(item.titulo)}</h2>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span class="price">${escapeHtml(item.precio || "Ver enlace")}</span>
+              <span>ID: ${escapeHtml(item.id)}</span>
+            </div>
+            <div class="card-footer" style="margin-top: 10px;">
+              <span>${escapeHtml(formatDate(item.fecha))}</span>
+              <a class="link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ver enlace ↗</a>
+            </div>
+          </div>
+        </article>
+      `).join("")}</div>`;
+    }
+
+    function renderCatalog() {
+      const container = $("catalogView");
+      const pagination = $("pagination");
+      const list = filterAndSort(state.catalog, false);
+
+      if (!list.length) {
+        container.innerHTML = `<div class="empty">No se encontraron cuentas con ese filtro.</div>`;
+        pagination.classList.add("hidden");
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(list.length / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.perPage;
+      const slice = list.slice(start, start + state.perPage);
+
+      container.innerHTML = `<div class="grid">${slice.map((item) => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-fuente">${escapeHtml(item.fuente || "PlayerAuctions")}</span>
+              <span style="font-size:0.78rem;color:var(--muted);">ID: ${escapeHtml(item.id)}</span>
+            </div>
+            <h2 class="card-title" style="margin-top: 10px;">${escapeHtml(item.titulo)}</h2>
+          </div>
+          <div class="card-footer">
+            <span class="price">${escapeHtml(item.precio || "Ver enlace")}</span>
+            <a class="link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Abrir oferta ↗</a>
+          </div>
+        </article>
+      `).join("")}</div>`;
+
+      if (totalPages > 1) {
+        pagination.classList.remove("hidden");
+        pagination.innerHTML = `
+          <button class="btn" id="prevPage" ${state.page <= 1 ? "disabled" : ""}>← Anterior</button>
+          <span class="pill">Página ${state.page} de ${totalPages} (${list.length} resultados)</span>
+          <button class="btn" id="nextPage" ${state.page >= totalPages ? "disabled" : ""}>Siguiente →</button>
+        `;
+        $("prevPage").onclick = () => { state.page--; renderCatalog(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        $("nextPage").onclick = () => { state.page++; renderCatalog(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      } else {
+        pagination.classList.add("hidden");
+      }
+    }
+
+    function render() {
+      const isAlerts = state.tab === "alerts";
+      $("alertsView").classList.toggle("hidden", !isAlerts);
+      $("catalogView").classList.toggle("hidden", isAlerts);
+      if (isAlerts) {
+        $("pagination").classList.add("hidden");
+        renderAlerts();
+      } else {
+        renderCatalog();
+      }
+    }
+
+    async function loadData() {
+      const bust = `?t=${Date.now()}`;
+      try {
+        const [alertsRes, catalogRes] = await Promise.all([
+          fetch(`./notificaciones.json${bust}`),
+          fetch(`./catalogo.json${bust}`),
+        ]);
+
+        state.alerts = alertsRes.ok ? await alertsRes.json() : [];
+        if (!Array.isArray(state.alerts)) state.alerts = [];
+
+        if (catalogRes.ok) {
+          const catData = await catalogRes.json();
+          state.catalog = Array.isArray(catData.ofertas) ? catData.ofertas : [];
+          state.sources = Array.isArray(catData.fuentes) ? catData.fuentes : ["PlayerAuctions"];
+          $("lastUpdate").textContent = `Actualización: ${formatDate(catData.ultima_actualizacion)}`;
+        } else {
+          state.catalog = [];
+          state.sources = ["PlayerAuctions"];
+          $("lastUpdate").textContent = "Actualización: pendiente";
+        }
+
+        $("statAlerts").textContent = state.alerts.length;
+        $("statCatalog").textContent = state.catalog.length;
+        $("statSources").textContent = state.sources.length || 1;
+        $("tabAlertsCount").textContent = state.alerts.length;
+        $("tabCatalogCount").textContent = state.catalog.length;
+
+        const sourceSelect = $("sourceFilter");
+        const currentSource = state.source;
+        sourceSelect.innerHTML = `<option value="all">Todas las páginas</option>` +
+          state.sources.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+        sourceSelect.value = state.sources.includes(currentSource) ? currentSource : "all";
+
+        render();
+      } catch (err) {
+        console.error(err);
+        $("lastUpdate").textContent = "Error cargando datos";
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        state.tab = btn.dataset.tab;
+        state.page = 1;
+        render();
+      });
+    });
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      state.page = 1;
+      render();
+    });
+
+    $("sourceFilter").addEventListener("change", (e) => {
+      state.source = e.target.value;
+      state.page = 1;
+      render();
+    });
+
+    $("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      state.page = 1;
+      render();
+    });
+
+    $("refreshBtn").addEventListener("click", loadData);
+
+    loadData();
+  </script>
+</body>
+</html>

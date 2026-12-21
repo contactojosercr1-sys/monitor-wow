@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import json
 import os
 import re
@@ -12,6 +13,10 @@ DOMINIO_PA = "www." + "playerauctions" + ".com"
 BASE_URL = "https://" + DOMINIO_PA + "/wow-forever-account/"
 MAX_PAGINAS = 50  # Suficiente para cubrir las ~44 páginas (1,309+ cuentas)
 ARCHIVO_DB = "wow_forever_ofertas.json"
+DOCS_DIR = "docs"
+ARCHIVO_NOTIFICACIONES = os.path.join(DOCS_DIR, "notificaciones.json")
+ARCHIVO_CATALOGO_WEB = os.path.join(DOCS_DIR, "catalogo.json")
+MAX_NOTIFICACIONES = 500
 
 def enviar_telegram(mensaje):
     if not TELEGRAM_TOKEN or not CHAT_ID:
@@ -100,6 +105,60 @@ def escanear_todas_las_paginas():
         browser.close()
     return ofertas_encontradas
 
+def parsear_precio(precio_str):
+    if not precio_str:
+        return None
+    match = re.search(r"(\d+(?:,\d{3})*(?:\.\d{2})?)", str(precio_str))
+    if not match:
+        return None
+    try:
+        return float(match.group(1).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def guardar_notificaciones(nuevas_alertas):
+    os.makedirs(DOCS_DIR, exist_ok=True)
+    historial = []
+    if os.path.exists(ARCHIVO_NOTIFICACIONES):
+        try:
+            with open(ARCHIVO_NOTIFICACIONES, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, list):
+                    historial = data
+        except Exception:
+            historial = []
+
+    actualizado = (nuevas_alertas + historial)[:MAX_NOTIFICACIONES]
+    with open(ARCHIVO_NOTIFICACIONES, "w", encoding="utf-8") as f:
+        json.dump(actualizado, f, ensure_ascii=False, indent=2)
+
+
+def guardar_catalogo_web(ofertas_actuales, ahora_iso):
+    os.makedirs(DOCS_DIR, exist_ok=True)
+    lista_ofertas = []
+    for oid, datos in ofertas_actuales.items():
+        lista_ofertas.append(
+            {
+                "id": oid,
+                "fuente": datos.get("fuente", "PlayerAuctions"),
+                "titulo": datos.get("titulo", ""),
+                "precio": datos.get("precio", "Ver enlace"),
+                "precio_num": parsear_precio(datos.get("precio")),
+                "url": datos.get("url", ""),
+            }
+        )
+
+    payload = {
+        "ultima_actualizacion": ahora_iso,
+        "fuentes": sorted({item["fuente"] for item in lista_ofertas}) or ["PlayerAuctions"],
+        "total": len(lista_ofertas),
+        "ofertas": lista_ofertas,
+    }
+    with open(ARCHIVO_CATALOGO_WEB, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False)
+
+
 def monitorear():
     if os.path.exists(ARCHIVO_DB):
         with open(ARCHIVO_DB, "r", encoding="utf-8") as f:
@@ -122,6 +181,9 @@ def monitorear():
 
     print(f"✅ Total cuentas activas leídas: {len(ofertas_actuales)}")
 
+    ahora_iso = datetime.now(timezone.utc).isoformat()
+    nuevas_alertas = []
+
     if ofertas_anteriores:
         for oid, datos in ofertas_anteriores.items():
             if oid not in ofertas_actuales:
@@ -133,10 +195,28 @@ def monitorear():
                     f"🔗 <a href='{datos['url']}'>Ver enlace original</a>"
                 )
                 enviar_telegram(mensaje)
+                nuevas_alertas.append(
+                    {
+                        "id": oid,
+                        "fuente": datos.get("fuente", "PlayerAuctions"),
+                        "tipo": "vendida",
+                        "titulo": datos.get("titulo", f"Cuenta #{oid}"),
+                        "precio": datos.get("precio", "Ver enlace"),
+                        "url": datos.get("url", ""),
+                        "fecha": ahora_iso,
+                    }
+                )
                 print(f"¡Alerta enviada! ID: {oid}")
 
     with open(ARCHIVO_DB, "w", encoding="utf-8") as f:
         json.dump(ofertas_actuales, f, ensure_ascii=False, indent=4)
+
+    if nuevas_alertas:
+        guardar_notificaciones(nuevas_alertas)
+    elif not os.path.exists(ARCHIVO_NOTIFICACIONES):
+        guardar_notificaciones([])
+
+    guardar_catalogo_web(ofertas_actuales, ahora_iso)
 
 if __name__ == "__main__":
     monitorear()
