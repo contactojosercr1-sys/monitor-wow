@@ -40,7 +40,9 @@ jobs:
             git config --local user.name "GitHub Action"
             git add wow_forever_ofertas.json
             git commit -m "Actualizar registro de ofertas" || exit 0
+            git pull --rebase origin main
             git push
           else
             echo "El archivo JSON no se genero en este ciclo."
           fi
+
