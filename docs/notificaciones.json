@@ -1,5 +1,936 @@
 [
   {
+    "id": "306045717",
+    "fuente": "PlayerAuctions",
+    "tipo": "vendida",
+    "titulo": "Wts Lv 60 Hunter  Troll  Male  Mount 60  Cozy Bag ",
+    "precio": "$300.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306045717a!wts-lv-60-hunter--troll--male--mount-60--cozy-bag-/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "305976765",
+    "fuente": "PlayerAuctions",
+    "tipo": "vendida",
+    "titulo": "Level 57 Female Human Mage 800G In The Backpackrid",
+    "precio": "$366.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/305976765a!level-57-female-human-mage-800g-in-the-backpackrid/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "306127476",
+    "fuente": "PlayerAuctions",
+    "tipo": "vendida",
+    "titulo": "Lvl 60 Mm Hunter  8 Hit  Prebisraid  Dual Spec  On",
+    "precio": "$450.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306127476a!lvl-60-mm-hunter--8-hit--prebisraid--dual-spec--on/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "306001272",
+    "fuente": "PlayerAuctions",
+    "tipo": "vendida",
+    "titulo": "60 Ilvl  Lvl 60 Warlock Orc  60 Mount  Full Access",
+    "precio": "$600.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306001272a!60-ilvl--lvl-60-warlock-orc--60-mount--full-access/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "306078201",
+    "fuente": "PlayerAuctions",
+    "tipo": "vendida",
+    "titulo": "Wts Wow Forever  Horde Pvp  Orc Warrior Tank 60  F",
+    "precio": "$400.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306078201a!wts-wow-forever--horde-pvp--orc-warrior-tank-60--f/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "306053372",
+    "fuente": "PlayerAuctions",
+    "tipo": "vendida",
+    "titulo": "Us Horde Normal  Lvl 60 Undead Ret Paladin  Mount ",
+    "precio": "$699.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306053372a!us-horde-normal--lvl-60-undead-ret-paladin--mount-/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "306128146",
+    "fuente": "PlayerAuctions",
+    "tipo": "nueva",
+    "titulo": "Wts Lv 60 Hunter  Troll  Male  Mount 60  Cozy Bag ",
+    "precio": "$300.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306128146a!wts-lv-60-hunter--troll--male--mount-60--cozy-bag-/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "306128801",
+    "fuente": "PlayerAuctions",
+    "tipo": "nueva",
+    "titulo": "Wow Forever  Level 10 Human Rogue  Alliance Pvp  N",
+    "precio": "$35.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306128801a!wow-forever--level-10-human-rogue--alliance-pvp--n/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "306129754",
+    "fuente": "PlayerAuctions",
+    "tipo": "nueva",
+    "titulo": "Us Horde Normal  Lvl 60 Undead Ret Paladin  Mount ",
+    "precio": "$600.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306129754a!us-horde-normal--lvl-60-undead-ret-paladin--mount-/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "306128121",
+    "fuente": "PlayerAuctions",
+    "tipo": "nueva",
+    "titulo": "Level 60  Female Human Mage 1500G In The Backpackr",
+    "precio": "$411.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306128121a!level-60--female-human-mage-1500g-in-the-backpackr/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "306128098",
+    "fuente": "PlayerAuctions",
+    "tipo": "nueva",
+    "titulo": "Wts Wow Forever  Horde Pvp  Orc Warrior Tank 60  F",
+    "precio": "$350.00",
+    "url": "https://www.playerauctions.com/wow-forever-account/306128098a!wts-wow-forever--horde-pvp--orc-warrior-tank-60--f/",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "84519045",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(NA) PvE | Alliance] WoW Forever (NA) PvE, Humans, Paladin, level 33., 33 level, Human, Paladin",
+    "precio": "$91.55",
+    "url": "https://funpay.com/en/lots/offer?id=84519045",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "86181248",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvE | Alliance] Holy Paladin 60 + 1 year of subscription + Midnight, 60 level, Human, Paladin",
+    "precio": "$435.96",
+    "url": "https://funpay.com/en/lots/offer?id=86181248",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "82768524",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvP | Alliance] 🆕 60 Shaman,fake name,Kazakhstan,subscription until January 3rd,60% Mount,Mining 300,Smithy 300🆕, 60 level, Dwarf, Shaman",
+    "precio": "$544.94",
+    "url": "https://funpay.com/en/lots/offer?id=82768524",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "83137162",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvP | Alliance] Hunt 60 Mount 100% R1 rank herb mining 300 759 gs 15 legacy points, 60 level, Night Elf, Hunter",
+    "precio": "$581.27",
+    "url": "https://funpay.com/en/lots/offer?id=83137162",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85299198",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvE | Alliance] WTS Frost mage 60 lvl . 800 GS tailoring 300 Enchanted 300, 60 level, Human, Mage",
+    "precio": "$726.59",
+    "url": "https://funpay.com/en/lots/offer?id=85299198",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85262875",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvP | Alliance] Personal UA | Pre-Raid | 1200+ Gold | 12yo Acc | Clean / No RMT, 60 level, Night Elf, Hunter",
+    "precio": "$247.04",
+    "url": "https://funpay.com/en/lots/offer?id=85262875",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85187245",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvP | Alliance] Hunt 725 GS / 60% mount # Pre-raid gearing, 60 level, Night Elf, Hunter",
+    "precio": "$181.65",
+    "url": "https://funpay.com/en/lots/offer?id=85187245",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "84887724",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvP | Alliance] 60 rog, 700g, T0, 15k honor, 6 legacy point, inchant, 300 skinng, 05/01/27, 60 level, Human, Rogue",
+    "precio": "$334.23",
+    "url": "https://funpay.com/en/lots/offer?id=84887724",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "84882473",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvP | Horde] Level 60 Hunter (774 GS) + Level 48 Paladin, 13 Legacy Points, and a one-year subscription., 60 level, Orc, Hunter",
+    "precio": "$1004",
+    "url": "https://funpay.com/en/lots/offer?id=84882473",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "84398298",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvP | Alliance] 🔥Druid 60 lvl🔥60% mount🔥🔥Onyxia Attuned +🔥full clean mail🔥Dual spec 300+🔥900+gold🔥, 60 level, Night Elf, Druid",
+    "precio": "$399.63",
+    "url": "https://funpay.com/en/lots/offer?id=84398298",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85681910",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(NA) PvP | Alliance] [WOW FOREVER US PvP]Human Paladin 60 | Ally | 60% Mount | Dual Spec | Full Mail Access | 30 Days Sub, 60 level, Human, Paladin",
+    "precio": "$251.06",
+    "url": "https://funpay.com/en/lots/offer?id=85681910",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "82527241",
+    "fuente": "FunPay",
+    "tipo": "vendida",
+    "titulo": "[(EU) PvP | Alliance] hunter 55 lvl, 55 level, Night Elf, Hunter",
+    "precio": "$145.32",
+    "url": "https://funpay.com/en/lots/offer?id=82527241",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "86025358",
+    "fuente": "FunPay",
+    "tipo": "republicada",
+    "titulo": "[(EU) PvE | Alliance] 🔥Warlock (F)🔥Level 47🔥UA🔥60% Mount🔥, 46 level, Human, Warlock",
+    "precio": "$116.25",
+    "url": "https://funpay.com/en/lots/offer?id=86025358",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "86219470",
+    "fuente": "FunPay",
+    "tipo": "nueva",
+    "titulo": "[(EU) PvP | Horde] Priest Undead 60 lvl full PVP set , 11 rank 100% mount(unskill), 60 level, Undead, Priest",
+    "precio": "$1235",
+    "url": "https://funpay.com/en/lots/offer?id=86219470",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "83839942",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvP | Alliance] Ukraine 11 legacy 60%mount +WaterQuest+OnyAttune+Dualspec / 720 GS/, 60 level, Gnome, Mage",
+    "precio": "$196.17",
+    "precio_anterior": "$239.78",
+    "url": "https://funpay.com/en/lots/offer?id=83839942",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85294581",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvP | Alliance] Nice mage alch and herb 300, 52 level, Skyborne, Mage",
+    "precio": "$87.19",
+    "precio_anterior": "$145.32",
+    "url": "https://funpay.com/en/lots/offer?id=85294581",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "82123428",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvP | Horde] Fake full name.Region: Ukraine., 60 level, Troll, Mage",
+    "precio": "$435.93",
+    "precio_anterior": "$406.89",
+    "url": "https://funpay.com/en/lots/offer?id=82123428",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "81973825",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvP | Horde] Fake full name. Start PVP HORDE, 45 level, Undead, Paladin",
+    "precio": "$290.62",
+    "precio_anterior": "$247.04",
+    "url": "https://funpay.com/en/lots/offer?id=81973825",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "81970383",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvE | Horde] Shaman 60 lvl Paid before 10.12.26 (+ mount), 60 level, Orc, Shaman",
+    "precio": "$145.29",
+    "precio_anterior": "$159.85",
+    "url": "https://funpay.com/en/lots/offer?id=81970383",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85708317",
+    "fuente": "FunPay",
+    "tipo": "nueva",
+    "titulo": "[(EU) PvP | Alliance] Healer, 783 GS, 6/6 T0.5 (Leatherworking, Herbalism 300/300); second spec is Feral (Cat), 60 level, Night Elf, Druid",
+    "precio": "$435.93",
+    "url": "https://funpay.com/en/lots/offer?id=85708317",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "86101711",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvP | Horde] 🔹Priest, level 40, tailoring, 208, WowForewer 🔹druid, level 90, midnight, full herb/ore., 40 level, Undead, Priest",
+    "precio": "$174.37",
+    "precio_anterior": "$290.64",
+    "url": "https://funpay.com/en/lots/offer?id=86101711",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "86125427",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvP | Alliance] Lvl 60 Druid  | Professions 300/300 | 250 Gold | 1 Month Game Time | UA, 60 level, Skyborne, Druid",
+    "precio": "$101.72",
+    "precio_anterior": "$145.32",
+    "url": "https://funpay.com/en/lots/offer?id=86125427",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85595106",
+    "fuente": "FunPay",
+    "tipo": "republicada",
+    "titulo": "[(EU) PvP | Alliance] sale, 54 level, Gnome, Mage",
+    "precio": "$247.02",
+    "url": "https://funpay.com/en/lots/offer?id=85595106",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85620427",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvP | Horde] BiS fury Warrior lvl60 enge 300 alch 300 +2600 gold, 60 level, Orc, Warrior",
+    "precio": "$726.54",
+    "precio_anterior": "$799.25",
+    "url": "https://funpay.com/en/lots/offer?id=85620427",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85282467",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvE | Horde] EU PvE | Horde | Lv. 60 BM Hunter + Lv. 60 | Hunter attuned to Onyxia | Dual Spec and 60% mounts, 60 level, Skyborne, Hunter",
+    "precio": "$188.30",
+    "precio_anterior": "$251.06",
+    "url": "https://funpay.com/en/lots/offer?id=85282467",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85236924",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvE | Horde] EU PvE | Horde | Lv. 60 Fury/Prot Warrior + Lv. 60 Resto Shaman | Onyxia Sword | Two 60% Mounts, 60 level, Tauren, Warrior",
+    "precio": "$188.30",
+    "precio_anterior": "$251.06",
+    "url": "https://funpay.com/en/lots/offer?id=85236924",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "82366200",
+    "fuente": "FunPay",
+    "tipo": "nueva",
+    "titulo": "[(EU) PvP | Horde] Druid 47 PVP Server Professions Mining + Leatherworking, 47 level, Tauren, Druid",
+    "precio": "$479.52",
+    "url": "https://funpay.com/en/lots/offer?id=82366200",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "86220499",
+    "fuente": "FunPay",
+    "tipo": "nueva",
+    "titulo": "[(EU) PvE | Horde] 🔥 WoW Forever Account | Hunter 60 | 2173 Gold | Mining/Herbalism 300 | Clean (No RMT), 60 level, Tauren, Hunter",
+    "precio": "$247.02",
+    "url": "https://funpay.com/en/lots/offer?id=86220499",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "85071362",
+    "fuente": "FunPay",
+    "tipo": "republicada",
+    "titulo": "[(EU) PvP | Horde] Fury Warrior pre-raid BiS + 8/8 T0.5, 60 level, Undead, Warrior",
+    "precio": "$668.42",
+    "url": "https://funpay.com/en/lots/offer?id=85071362",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "84431375",
+    "fuente": "FunPay",
+    "tipo": "nueva",
+    "titulo": "[(EU) PvP | Horde] ✅Female Orc Hunt LVL 56(80%) // mount 60% + 430gold // skinning - 300.✅, 56 level, Orc, Hunter",
+    "precio": "$180.82",
+    "url": "https://funpay.com/en/lots/offer?id=84431375",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "83355541",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvP | Alliance] Hunter 60 skyborn epic edition, 60 level, Skyborne, Hunter",
+    "precio": "$145.31",
+    "precio_anterior": "$232.51",
+    "url": "https://funpay.com/en/lots/offer?id=83355541",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "83732617",
+    "fuente": "FunPay",
+    "tipo": "precio",
+    "titulo": "[(EU) PvP | Horde] UA Acc Shaman 60(Skyborne)Resto 720GS / Elem 740GS Herbalism 300, Mining 250 Fake Name +700g, 60 level, Skyborne, Shaman",
+    "precio": "$256.54",
+    "precio_anterior": "$322.93",
+    "url": "https://funpay.com/en/lots/offer?id=83732617",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797933318341PR",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "!q US PvP - Night Elf Hunter 60â~400 GOLDâ1 EPICâBLUE \\ GREEN GEARâSKINNING 300 \\ ENGI 300â",
+    "precio": "$389.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797933318341PR?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797866805829JU",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "$V US PvP 60 Gnome Rogue | T0.5 7/8 | 800 GS | Pre-Raid Gear | Onyxia Attuned | Exalted Stormpike | Engineering 225",
+    "precio": "$1,019.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797866805829JU?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797738387287ZV",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvE - Undead Mage 60 LVL â 1700 Gold â HERBALISM/MINING",
+    "precio": "$1,019.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797738387287ZV?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797557711022IN",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Night Elf Hunter 60 LVL â ~50 Gold â SKINNING/LEATHERWORKING/COOKING/FIRST AID â Mage 60",
+    "precio": "$419.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797557711022IN?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550426427YS",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Undead Paladin Retribution 60 LVL â BiS â BLACKSMITHING",
+    "precio": "$999.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550426427YS?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550433062XN",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "$V 60 Gnome Warrior | Full Blue Gear | EU PvP | Alliance",
+    "precio": "$469.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550433062XN?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550468978YQ",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Night Elf Hunter Marksmanship 60 LVL â 350 Gold â Pre-Raid BiS â MM Dual Spec â LEATHERWORKING/SKINNING",
+    "precio": "$529.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550468978YQ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550487547EX",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Tauren Druid 60 LVL",
+    "precio": "$829.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550487547EX?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550511291XZ",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Dwarf Hunter 60 LVL â Pre-Raid â BM Dual Spec â SKINNING/LEATHERWORKING/ENCHANTING/MINING/COOKING/FISHING",
+    "precio": "$1,049.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550511291XZ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550576852UD",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvE - Undead Paladin 60 LVL â 400 Gold",
+    "precio": "$529.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550576852UD?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550597607LQ",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Gnome Mage Frost 60 LVL â 300 Gold â ENCHANTING/HERBALISM",
+    "precio": "$529.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550597607LQ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550618161LT",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvE - Tauren Shaman 60 LVL â MINING",
+    "precio": "$439.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550618161LT?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550636154IZ",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvE - Human Warrior 60 LVL â 800+ Gold",
+    "precio": "$539.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550636154IZ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550656851IF",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Skyborne Hunter 60 LVL â GS 799 â Full Pre-BiS â SKINNING",
+    "precio": "$499.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550656851IF?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550677948VR",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvE - Night Elf Hunter 60 LVL â 623 Gold",
+    "precio": "$659.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550677948VR?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550738519PW",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Undead Priest 60 LVL â 300 Gold",
+    "precio": "$659.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550738519PW?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550765606KM",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Human Paladin 60 LVL â 1000 Gold â T0 â Skullflame Shield â Deathbone 4/5",
+    "precio": "$699.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550765606KM?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550780526QP",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Undead Paladin 60 LVL",
+    "precio": "$529.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550780526QP?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550804988IU",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Troll Warrior Fury 60 LVL â Pre-Raid BiS",
+    "precio": "$789.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550804988IU?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550828443PG",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [US] RP PvE - Undead Rogue 60 LVL â 100 Gold â NA",
+    "precio": "$1,779.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550828443PG?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550910969RL",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvE - Gnome Mage 60 LVL â 300 Gold â ALCHEMY/FIRST AID",
+    "precio": "$319.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550910969RL?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550978401SP",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [US] PvP - Human Priest 60 LVL â 700+ Gold â Dual Spec â ENGINEERING/MINING/COOKING/FIRST AID â NA",
+    "precio": "$869.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550978401SP?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797550994407BL",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Orc Warlock 60 LVL â Pre-Raid â Dual Spec â SKINNING/FIRST AID",
+    "precio": "$319.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550994407BL?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797547181678PH",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Undead Mage 60 LVL â 1550 Gold",
+    "precio": "$1,049.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797547181678PH?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797547211400GI",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Human Mage 60 LVL â 400 Gold â Skyborne Heroic Pack â SKINNING",
+    "precio": "$319.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797547211400GI?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797547256752TB",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvE - Troll Hunter 60 LVL",
+    "precio": "$329.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797547256752TB?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548114392TX",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Night Elf Warrior Fury 60 LVL â 200+ Gold â Fury Dual Spec",
+    "precio": "$789.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548114392TX?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548183187MK",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Orc Hunter 60 LVL â 1500 Gold â Pre-BiS â HERBALISM",
+    "precio": "$1,049.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548183187MK?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548247213QI",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Orc Shaman 60 LVL â GS 755 â Pre-BiS â Epic Pack â SKINNING/LEATHERWORKING",
+    "precio": "$499.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548247213QI?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548287891II",
+    "fuente": "G2G",
+    "tipo": "vendida",
+    "titulo": "â¬WF [EU] PvP - Undead Priest 60 LVL â 400 Gold â ALCHEMY/FISHING/FIRST AID",
+    "precio": "$789.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548287891II?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1796563580432VC",
+    "fuente": "G2G",
+    "tipo": "nueva",
+    "titulo": "!q EU PVE - Undead Paladin 60â805+ GSâRETâBiS TRINKETSâPRE-RAID \\ RAID GEARâLHHâHOWâDC: MaelstromâMININGâ",
+    "precio": "$659.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1796563580432VC?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1794420093170PD",
+    "fuente": "G2G",
+    "tipo": "precio",
+    "titulo": "$G NA PvP - Human Priest 60 [Dual Spec] [Mining] [Mount]",
+    "precio": "$639.00",
+    "precio_anterior": "$719.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1794420093170PD?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797560466863CL",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [US] PvE - Troll Hunter 60 LVL â 350 Gold â SKINNING â NA",
+    "precio": "$1,569.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797560466863CL?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797551441249LG",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Tauren Druid Feral 60 LVL â HoJ â Dual Spec",
+    "precio": "$729.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797551441249LG?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548640229PQ",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Night Elf Warrior 60 LVL â Pre-BiS â SKINNING",
+    "precio": "$1,129.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548640229PQ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548655950TI",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Orc Warlock 60 LVL â 215 Gold â ENCHANTING/HERBALISM/ENGINEERING/COOKING/FIRST AID",
+    "precio": "$289.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548655950TI?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548676111FA",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Skyborne Hunter 60 LVL â 150 Gold â Epic Pack â SKINNING/LEATHERWORKING",
+    "precio": "$419.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548676111FA?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548762195PW",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Orc Shaman 60 LVL â Pre-BiS â T0.5 â ALCHEMY/LEATHERWORKING/SKINNING/TAILORING",
+    "precio": "$2,479.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548762195PW?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548777709BY",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Orc Hunter 60 LVL â 220 Gold â SKINNING",
+    "precio": "$429.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548777709BY?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548822832TU",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Undead Mage 60 LVL â 500 Gold â GS 750 â Pre-Raid BiS â Dual Spec â MINING/HERBALISM",
+    "precio": "$1,049.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548822832TU?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548837608WD",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Undead Paladin 60 LVL â Pre-Raid BiS",
+    "precio": "$2,349.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548837608WD?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548922126BJ",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Night Elf Rogue 60 LVL â GS 740+ â LEATHERWORKING",
+    "precio": "$659.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548922126BJ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548936887RS",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Undead Warlock 60 LVL â GS 746 â Dual Spec â ENCHANTING/FIRST AID/COOKING",
+    "precio": "$579.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548936887RS?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548978286ID",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Night Elf Warrior 60 LVL â 320 Gold â GS 700 â Dual Spec â BLACKSMITHING/ALCHEMY/FIRST AID",
+    "precio": "$439.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548978286ID?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797548993245LV",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Night Elf Hunter Beast Mastery 60 LVL â 112 Gold â Pre-Raid â SKINNING/LEATHERWORKING/FIRST AID/COOKING",
+    "precio": "$659.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548993245LV?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549050857XX",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Tauren Hunter 60 LVL â 200 Gold",
+    "precio": "$499.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549050857XX?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549076158AJ",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Tauren Hunter 60 LVL â Dual Spec",
+    "precio": "$439.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549076158AJ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549093420LD",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvE - Orc Hunter 60 LVL â 500+ Gold",
+    "precio": "$329.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549093420LD?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549211051AV",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Dwarf Priest Holy 60 LVL â 100 Gold â GS 785 â T0 8/8",
+    "precio": "$1,179.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549211051AV?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549274281QC",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Troll Hunter 60 LVL â 500 Gold â Pre-Raid",
+    "precio": "$449.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549274281QC?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549308014UM",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Undead Mage 60 LVL â BiS â T0.5 â SKINNING/ALCHEMY â Unique Mage Sword",
+    "precio": "$719.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549308014UM?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549367575OO",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Troll Hunter 60 LVL â 1200 Gold â Pre-Raid â MINING/HERBALISM",
+    "precio": "$659.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549367575OO?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549387601IU",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Tauren Druid 60 LVL â 800 Gold",
+    "precio": "$659.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549387601IU?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549435391AY",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Undead Paladin Retribution 60 LVL â Dual Spec â BLACKSMITHING/SKINNING/LEATHERWORKING",
+    "precio": "$399.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549435391AY?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549459779HF",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Undead Mage 60 LVL â GS 756 â Dual Spec",
+    "precio": "$469.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549459779HF?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549562416CU",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "$G EU PvP - Dwarf Shaman 60 [Enhancement] [T0.5 6/8] [Ony Attuned] [LW] [Skinning] [Mount]",
+    "precio": "$1,169.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549562416CU?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549571174EG",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvP - Skyborne Shaman Enhancement 60 LVL â 680 Gold â SKINNING",
+    "precio": "$389.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549571174EG?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549610739JC",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [US] PvP - Human Warrior 60 LVL â T0.5 6/8 â MINING/ENGINEERING â NA",
+    "precio": "$2,549.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549610739JC?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
+    "id": "G1797549636154QE",
+    "fuente": "G2G",
+    "tipo": "republicada",
+    "titulo": "â¬WF [EU] PvE - Human Warrior 60 LVL â 430+ Gold â SKINNING",
+    "precio": "$359.00",
+    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549636154QE?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
+    "fecha": "2026-12-23T06:47:33.197417+00:00"
+  },
+  {
     "id": "306116391",
     "fuente": "PlayerAuctions",
     "tipo": "vendida",
@@ -8253,946 +9184,5 @@
     "precio": "$50.86",
     "url": "https://funpay.com/en/lots/offer?id=82437138",
     "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "85554703",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Alliance] Warrior 60 lvl, ua acc, riding 100, 2 proffesions 300, 60 level, Gnome, Warrior",
-    "precio": "$261.57",
-    "url": "https://funpay.com/en/lots/offer?id=85554703",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "82733239",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Alliance] WoW Forever | 41 lvl | 70+ Gold | Skinning 260 | Mining 150, 41 level, Night Elf, Hunter",
-    "precio": "$72.66",
-    "url": "https://funpay.com/en/lots/offer?id=82733239",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "83594672",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] 🔥 Prot/Rpal Paladin. (BiS) pre-raid gear, top weapon and shield, 440 defense, Onyxia, 6 T 0.5 set., 60 level, Undead, Paladin",
-    "precio": "$363.29",
-    "url": "https://funpay.com/en/lots/offer?id=83594672",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "84369307",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(NA) PvP | Alliance] ⚔️[US] 60 Gnome Rogue | 0.5 - 7/8 | 800 GS | PRE RAID |  ATTUNE ONYXIA | EXALTED STORMPIKE |⚔️, 60 level, Gnome, Rogue",
-    "precio": "$489.57",
-    "precio_anterior": "$439.36",
-    "url": "https://funpay.com/en/lots/offer?id=84369307",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "82694627",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(EU) PvP | Horde] 🔥Tauren Druid Level 60🔥 || Horde Ukraine  🔥 fake full name Mount 60% Access to Onyxia's Lair is open, 60 level, Tauren, Druid",
-    "precio": "$210.00",
-    "precio_anterior": "$251.06",
-    "url": "https://funpay.com/en/lots/offer?id=82694627",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86181585",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Alliance] 🍀 [PvP EU] | Night Elf Hunter | 41 LVL | Skinning 290/300 | 60% Mount | Full Access 🍀, 41 level, Night Elf, Hunter",
-    "precio": "$82.83",
-    "url": "https://funpay.com/en/lots/offer?id=86181585",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86181248",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvE | Alliance] Holy Paladin 60 + 1 year of subscription + Midnight, 60 level, Human, Paladin",
-    "precio": "$435.95",
-    "url": "https://funpay.com/en/lots/offer?id=86181248",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86179989",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvE | Alliance] [EU] Endgame Ready Lvl 60 Hunter | 738 GS (Top 20) | BM & MM | Epic Mount & Tashgal, 60 level, Night Elf, Hunter",
-    "precio": "$332.66",
-    "url": "https://funpay.com/en/lots/offer?id=86179989",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86183343",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Horde] Level 60 Druid (800gs+Dreampiercer , TOP ) + Level 70 Shadow Priest (TBC) |, 60 level, Tauren, Druid",
-    "precio": "$697.52",
-    "url": "https://funpay.com/en/lots/offer?id=86183343",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86177678",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Horde] Warlock 700 GS (EU region)  + Level 70 Shaman & Paladin in TBC(great for WotLK 2027), 60 level, Orc, Warlock",
-    "precio": "$392.35",
-    "url": "https://funpay.com/en/lots/offer?id=86177678",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "85487608",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(EU) PvP | Alliance] Hunter, Night Elf 60LVL, 11 LEGACY TALENTS, + 25 days, Germany, 60 level, Night Elf, Hunter",
-    "precio": "$203.44",
-    "precio_anterior": "$174.38",
-    "url": "https://funpay.com/en/lots/offer?id=85487608",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86176480",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Horde] Priest 60 lvl, 60 level, Undead, Priest",
-    "precio": "$392.35",
-    "url": "https://funpay.com/en/lots/offer?id=86176480",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86176189",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Alliance] Rogue 60 lvl | 60% mount | 400 gold | Engi&Mining, 60 level, Human, Rogue",
-    "precio": "$188.91",
-    "url": "https://funpay.com/en/lots/offer?id=86176189",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "85908366",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(EU) PvE | Alliance] 🟠 Level 60 Balance Druid 🔹 100% Riding 🔮 Onyxia Attuned 🟣 Alch / LW 🟡 10 Legacy Points 🔥 Active Sub, 60 level, Skyborne, Druid",
-    "precio": "$494.06",
-    "precio_anterior": "$552.19",
-    "url": "https://funpay.com/en/lots/offer?id=85908366",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "85022687",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(NA) PvP | Alliance] Herbalism (300) Skinning (300) lockpicking (300), mount 60%, 178 g, 60 level, Human, Rogue",
-    "precio": "$232.51",
-    "precio_anterior": "$247.04",
-    "url": "https://funpay.com/en/lots/offer?id=85022687",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86182229",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(NA) PvP | Alliance] Level 60 Human Warlock | NA PvP Alliance | 100% Mount | 400 Gold | Mining 300, 60 level, Human, Warlock",
-    "precio": "$653.92",
-    "url": "https://funpay.com/en/lots/offer?id=86182229",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "82175833",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(NA) PvP | Alliance] Level 60 Priest holy, 350 gold, 1 month gametime, full prebis, 60 level, Dwarf, Priest",
-    "precio": "$799.24",
-    "precio_anterior": "$871.90",
-    "url": "https://funpay.com/en/lots/offer?id=82175833",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "85823962",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(EU) PvP | Alliance] full t 0.5 ony q dual spec balance 780 gs 60% mount fake mail, 60 level, Night Elf, Druid",
-    "precio": "$313.83",
-    "precio_anterior": "$326.38",
-    "url": "https://funpay.com/en/lots/offer?id=85823962",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86141633",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(EU) PvP | Horde] EU PVP HORD Huge resto drood bis end game 4p T1 rank 8 pvp + midnight + 13 euro in account, 60 level, Tauren, Druid",
-    "precio": "$502.13",
-    "precio_anterior": "$435.95",
-    "url": "https://funpay.com/en/lots/offer?id=86141633",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "85901223",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(EU) PvP | Alliance] Level 60 Mage + 3,000 gold on the character, full pre-BiS gear , 1000-1500+ gold in reagents, 60 level, Gnome, Mage",
-    "precio": "$690.43",
-    "precio_anterior": "$627.66",
-    "url": "https://funpay.com/en/lots/offer?id=85901223",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "85547244",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(EU) PvE | Horde] Fury Warrior 60 lvl | 60% Mount + Dual Spec + Attuned | pre-raid gear | 795gs/62.5 ilvl, 60 level, Orc, Warrior",
-    "precio": "$395.43",
-    "precio_anterior": "$407.98",
-    "url": "https://funpay.com/en/lots/offer?id=85547244",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "85365529",
-    "fuente": "FunPay",
-    "tipo": "republicada",
-    "titulo": "[(EU) PvP | Horde] 👑🔥💎 Hunter | Horde | Level 60 👑🔥💎 Level 60 mount 💎 500 gold 👑 Herbalism 300 👑 Dual spec 👑, 60 level, Troll, Hunter",
-    "precio": "$290.63",
-    "url": "https://funpay.com/en/lots/offer?id=85365529",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "84810992",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Horde] Top-tier Level 60 Rogue | 808 GS | Full T0.5 | 2x Dal'Rend's, Onyxia Attun, 5 Professions, 60 level, Orc, Rogue",
-    "precio": "$799.24",
-    "url": "https://funpay.com/en/lots/offer?id=84810992",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "84471855",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Horde] Orc shaman Ench 47, 60% mount, dual spec, 14-slot bags, 31 gold, 47 level, Orc, Shaman",
-    "precio": "$145.32",
-    "url": "https://funpay.com/en/lots/offer?id=84471855",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "84163918",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Horde] EU | 60 Rogue | FELSTRIKER | 550+ Gold | 300/300 Profs | Ukraine, 60 level, Undead, Rogue",
-    "precio": "$806.25",
-    "url": "https://funpay.com/en/lots/offer?id=84163918",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86181917",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(NA) PvP | Alliance] 60 lvl rogue | realy good gear | 742 GS | Raid Ready, 60 level, Gnome, Rogue",
-    "precio": "$217.97",
-    "url": "https://funpay.com/en/lots/offer?id=86181917",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "83020134",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Alliance] Night elf, hunter, pre-raid level 60, EU, PvP, Alliance, 60 level, Night Elf, Hunter",
-    "precio": "$581.27",
-    "url": "https://funpay.com/en/lots/offer?id=83020134",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "85107346",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(NA) PvP | Alliance] 🔥 | ⚔️ Warlock alliance US lv 60 ⚔️- 8/8 GEAR TIER 0.5 ⚔️  | ATTUNE ONYXIA |  PRE RAID | +600 Gold, 60 level, Gnome, Warlock",
-    "precio": "$690.43",
-    "precio_anterior": "$778.29",
-    "url": "https://funpay.com/en/lots/offer?id=85107346",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "82476048",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(NA) PvP | Alliance] 🔥 | ⚔️ Warrior alliance pvp lv 60 🛡️ - mount 60% - +650GOLD READY FOR ENDGAME SET 8/8 ⚔️ TIER 0.5, 60 level, Gnome, Warrior",
-    "precio": "$652.77",
-    "precio_anterior": "$702.97",
-    "url": "https://funpay.com/en/lots/offer?id=82476048",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "83957527",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Alliance] 🏹 Hunter 60 lvl ⚔️ iLvl 57 🐎 60% Mount 🌍 Region: KZ 🧠 8 LEGACY, 60 level, Night Elf, Hunter",
-    "precio": "$145.32",
-    "url": "https://funpay.com/en/lots/offer?id=83957527",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1795012388753OM",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "$V EU PvP - Orc Warrior 60 [Prot] [Pre-Raid BiS] [Rank 12] [Epic Mount] [Dual Spec] [Blacksmithing]",
-    "precio": "$1,909.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1795012388753OM?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797879021519EW",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "$VC NA PvP - Undead Paladin 60 [Holy] [Pre-Raid BiS] [Epic Mount] [Blacksmithing] [Enchanting]",
-    "precio": "$559.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797879021519EW?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797738113256LG",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Orc Mage Frost 60 LVL â GS 804 â Full T0.5 â ENCHANTING/TAILORING â Mark of the Dragon Lord",
-    "precio": "$3,939.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797738113256LG?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797611954845MQ",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "!q US PVP - Night Elf Druid 52âALCHEMY 270 \\ HERBALISM 300âDUAL SPECâMOUNTâ",
-    "precio": "$169.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797611954845MQ?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797563245191AH",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Undead Rogue 60 LVL â GS 797 â Pre-Raid BiS â Full T0.5 â Flurry Axe â Dual Spec â MINING â Persuader",
-    "precio": "$2,609.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797563245191AH?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797559766288BP",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Human Warlock 60 LVL â 500 Gold â Full Pre-Raid BiS â ALCHEMY/TAILORING/FISHING/COOKING/FIRST AID",
-    "precio": "$2,359.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797559766288BP?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797557861249EA",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [US] PvP - Undead Paladin Protection 60 LVL â T0 7/8 â NA",
-    "precio": "$789.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797557861249EA?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797552271335FX",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Human Hunter Beast Mastery 60 LVL â 300 Gold â GS 750 â TAILORING/LEATHERWORKING/FIRST AID/COOKING",
-    "precio": "$659.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797552271335FX?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797554054568QW",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Skyborne Druid 60 LVL â ~500 Gold â Full Pre-Raid BiS â T0.5 8/8",
-    "precio": "$2,079.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797554054568QW?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548762195PW",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Orc Shaman 60 LVL â Pre-BiS â T0.5 â ALCHEMY/LEATHERWORKING/SKINNING/TAILORING",
-    "precio": "$2,479.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548762195PW?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548777709BY",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Orc Hunter 60 LVL â 220 Gold â SKINNING",
-    "precio": "$429.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548777709BY?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548822832TU",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Undead Mage 60 LVL â 500 Gold â GS 750 â Pre-Raid BiS â Dual Spec â MINING/HERBALISM",
-    "precio": "$1,049.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548822832TU?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548837608WD",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Undead Paladin 60 LVL â Pre-Raid BiS",
-    "precio": "$2,349.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548837608WD?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548922126BJ",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Night Elf Rogue 60 LVL â GS 740+ â LEATHERWORKING",
-    "precio": "$659.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548922126BJ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548936887RS",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Undead Warlock 60 LVL â GS 746 â Dual Spec â ENCHANTING/FIRST AID/COOKING",
-    "precio": "$579.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548936887RS?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548978286ID",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Night Elf Warrior 60 LVL â 320 Gold â GS 700 â Dual Spec â BLACKSMITHING/ALCHEMY/FIRST AID",
-    "precio": "$439.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548978286ID?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548993245LV",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Night Elf Hunter Beast Mastery 60 LVL â 112 Gold â Pre-Raid â SKINNING/LEATHERWORKING/FIRST AID/COOKING",
-    "precio": "$659.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548993245LV?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797549050857XX",
-    "fuente": "G2G",
-    "tipo": "vendida",
-    "titulo": "â¬WF [EU] PvP - Tauren Hunter 60 LVL â 200 Gold",
-    "precio": "$419.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549050857XX?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797920547887EF",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "!q EU PvE - Dwarf Shaman 60â~300 GOLDâENHâ2 EPICSâPRE-RAID \\ BLUE GEARâATTUNE ONY ALMOST DONEâSKINNING 300 \\ MINING 300â",
-    "precio": "$639.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797920547887EF?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797877630746XW",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "$M EU PvP - Undead Priest 60 [T0.5 Set] [Ony Attuned] [Tailoring] [Enchanting] [Mount]",
-    "precio": "$709.00",
-    "precio_anterior": "$439.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797877630746XW?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797874677332WM",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "$V EU PvP - Human Paladin 60 [Retribution] [Pre-Raid BiS] [T0.5 Retri] [T0.5 Prot] [Mining]",
-    "precio": "$399.00",
-    "precio_anterior": "$629.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797874677332WM?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797863071647CJ",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "$M EU PvP - Orc Warlock 60 [700 GS] [Enchanting] [Tailoring] [Cooking] [First Aid] [Fishing] [Mount]",
-    "precio": "$709.00",
-    "precio_anterior": "$539.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797863071647CJ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797806284473VB",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "$V EU PvP Horde | Undead Paladin 60 | Epic Sword Kara Sulthraz | Mining + Enchanting | 450 Gold",
-    "precio": "$449.00",
-    "precio_anterior": "$519.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797806284473VB?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797699572230SF",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "$SL EU PvP - Orc Shaman 60 [Enhancement] [Rank 12] [Epic Mount] [Engineering] [Mining]",
-    "precio": "$1,049.00",
-    "precio_anterior": "$1,289.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797699572230SF?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797606751194JC",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "$SK EU PvE - Skyborne Mage 60 [500+ Gold] [Ony Attuned] [Alchemy] [Herbalism] [Mount]",
-    "precio": "$569.00",
-    "precio_anterior": "$679.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797606751194JC?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797608338746FQ",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬qq EU PvP | Undead Rogue Level 60 | BiS Weapons | HoJ | Dual Spec | 150 Gold",
-    "precio": "$649.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797608338746FQ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797609172012CJ",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "â¬WF [EU] PvP - Night Elf Hunter 60 LVL â ~200 Gold â Pre-Raid â LEATHERWORKING/SKINNING",
-    "precio": "$369.00",
-    "precio_anterior": "$319.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797609172012CJ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797568648457FT",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [US] PvE - Undead Warrior 60 LVL â 4500 Gold â Pre-Raid â Dual Spec â MINING/ALCHEMY â NA",
-    "precio": "$1,359.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797568648457FT?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797564579924OD",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [US] PvE - Human Hunter 60 LVL â 350 Gold â NA",
-    "precio": "$269.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797564579924OD?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797560880431FG",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Undead Mage 60 LVL â BiS â T0.5 6/8 â Epic Pack â TAILORING/MINING â Sageblade â Robe of the Archmage",
-    "precio": "$2,139.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797560880431FG?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797555127011AA",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvE - Undead Rogue 60 LVL â 385 Gold â FIRST AID",
-    "precio": "$579.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797555127011AA?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797557105163NE",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [US] PvE - Human Warrior 60 LVL â NA",
-    "precio": "$679.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797557105163NE?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797549903257JS",
-    "fuente": "G2G",
-    "tipo": "nueva",
-    "titulo": "â¬WF [EU] PvE - Orc Mage 60 LVL â BiS â T0.5 8/8",
-    "precio": "$709.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797549903257JS?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797550181957IX",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "â¬WF [US] PvP - Gnome Rogue 60 LVL â Pre-Raid â MINING/ENGINEERING/COOKING/FIRST AID â NA",
-    "precio": "$789.00",
-    "precio_anterior": "$879.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550181957IX?region_id=dfced32f-2f0a-4df5-a218-1e068cfadffa",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797550319938KY",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "â¬WF [EU] PvP - Undead Mage 60 LVL â ALCHEMY",
-    "precio": "$369.00",
-    "precio_anterior": "$529.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550319938KY?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797550994407BL",
-    "fuente": "G2G",
-    "tipo": "precio",
-    "titulo": "â¬WF [EU] PvP - Orc Warlock 60 LVL â Pre-Raid â Dual Spec â SKINNING/FIRST AID",
-    "precio": "$319.00",
-    "precio_anterior": "$329.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797550994407BL?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548114392TX",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Night Elf Warrior Fury 60 LVL â 200+ Gold â Fury Dual Spec",
-    "precio": "$789.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548114392TX?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548183187MK",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Orc Hunter 60 LVL â 1500 Gold â Pre-BiS â HERBALISM",
-    "precio": "$1,049.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548183187MK?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548247213QI",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Orc Shaman 60 LVL â GS 755 â Pre-BiS â Epic Pack â SKINNING/LEATHERWORKING",
-    "precio": "$499.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548247213QI?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548273353MV",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Undead Paladin 60 LVL â 520 Gold â T0.5 x3 â MINING",
-    "precio": "$959.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548273353MV?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548287891II",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Undead Priest 60 LVL â 400 Gold â ALCHEMY/FISHING/FIRST AID",
-    "precio": "$789.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548287891II?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548312090XZ",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Night Elf Hunter 60 LVL â 134+ Gold â GS 685",
-    "precio": "$379.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548312090XZ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548416733UP",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Human Warlock 60 LVL â T0.5",
-    "precio": "$1,259.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548416733UP?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548458912YU",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvE - Orc Shaman 60 LVL â ENGINEERING/MINING/FISHING",
-    "precio": "$289.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548458912YU?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548497332UT",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Gnome Mage 60 LVL â 100 Gold â GS 522 â MINING/HERBALISM",
-    "precio": "$319.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548497332UT?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548516835GY",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvP - Orc Warrior 60 LVL â 400 Gold â Pre-Raid â BLACKSMITHING/MINING/LEATHERWORKING/ALCHEMY",
-    "precio": "$789.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548516835GY?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "G1797548576014QQ",
-    "fuente": "G2G",
-    "tipo": "republicada",
-    "titulo": "â¬WF [EU] PvE - Troll Rogue 60 LVL â Full T0.5 â FIRST AID â Dal'Rend's Sacred Charge",
-    "precio": "$1,569.00",
-    "url": "https://www.g2g.com/categories/wow-forever-accounts/offer/G1797548576014QQ?region_id=ac3f85c1-7562-437e-b125-e89576b9a38e",
-    "fecha": "2026-12-22T20:18:03.709176+00:00"
-  },
-  {
-    "id": "86057099",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] Full prebis fury war, 60 level, Skyborne, Warrior",
-    "precio": "$871.89",
-    "url": "https://funpay.com/en/lots/offer?id=86057099",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "85476140",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] Level 23 Undead Mage (Horde) / Fake name/details (Ukraine) + Google email + subscription until 14.01, 23 level, Undead, Mage",
-    "precio": "$20.34",
-    "url": "https://funpay.com/en/lots/offer?id=85476140",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "82557876",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvE | Alliance] ⚔️🌍🎮| Level 60 Hunter | 300 First Aid | 60% Mount | No RMT | Fake Name/Personal Info ⚔️🌍🎮, 60 level, Human, Hunter",
-    "precio": "$189.32",
-    "url": "https://funpay.com/en/lots/offer?id=82557876",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "82255556",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvE | Horde] rogue 60 lvl. Fake Name.  full t0.5 gear . 2 prof. 812gs, 60 level, Troll, Rogue",
-    "precio": "$268.83",
-    "url": "https://funpay.com/en/lots/offer?id=82255556",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "85199664",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Alliance] Warlock 60 / Pre-BiS / 100% / Professions / Subscription active until January, 60 level, Human, Warlock",
-    "precio": "$101.72",
-    "url": "https://funpay.com/en/lots/offer?id=85199664",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "84857620",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Alliance] BiS Enh, 8/8 Tier 0.5, BoE epics, Alterac Valley weapon, fully enchanted. 800 GS, 25 Legacy Points., 60 level, Dwarf, Shaman",
-    "precio": "$435.95",
-    "url": "https://funpay.com/en/lots/offer?id=84857620",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "82958307",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(NA) PvP | Horde] USA 46 Undead Paladin (Active sub), 46 level, Undead, Paladin",
-    "precio": "$313.83",
-    "url": "https://funpay.com/en/lots/offer?id=82958307",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "85880792",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] 60 lvl priest rank 12 pvp 54 lvl hunter, 60 level, Undead, Priest",
-    "precio": "$1017",
-    "url": "https://funpay.com/en/lots/offer?id=85880792",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "85694398",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] sham 53 lvl 2 spec heal and Enhancement  Leatherworking 225+ skinning 300, 53 level, Orc, Shaman",
-    "precio": "$114.80",
-    "url": "https://funpay.com/en/lots/offer?id=85694398",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "85289899",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Alliance] ⚔️WoW Forever EU PvP Account for Sale!🏹Level 60 Hunter👤Race: Human🔵Faction: Alliance💰500 Gold, 60 level, Human, Hunter",
-    "precio": "$108.99",
-    "url": "https://funpay.com/en/lots/offer?id=85289899",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "85613734",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(NA) PvP | Alliance] selling druid 52, 52 level, Night Elf, Druid",
-    "precio": "$94.05",
-    "url": "https://funpay.com/en/lots/offer?id=85613734",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "85365529",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] 👑🔥💎 Hunter | Horde | Level 60 👑🔥💎 Level 60 mount 💎 500 gold 👑 Herbalism 300 👑 Dual spec 👑, 60 level, Troll, Hunter",
-    "precio": "$290.63",
-    "url": "https://funpay.com/en/lots/offer?id=85365529",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "83201464",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Alliance] Huntress, Orc, level 44, great gear, has 2 epic slots., 44 level, Orc, Hunter",
-    "precio": "$72.66",
-    "url": "https://funpay.com/en/lots/offer?id=83201464",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "84948944",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Alliance] 🔥 Warlock lvl 60 with full pre raid bis gear   dual spect  with full work 🔥, 60 level, Human, Warlock",
-    "precio": "$1311",
-    "url": "https://funpay.com/en/lots/offer?id=84948944",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "83020256",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] 🇪🇺 Orc Hunter | Pre-Raid Gear 300 Skinning/Cooking, 275 LW |Original Email Fake Name, 60 level, Orc, Hunter",
-    "precio": "$536.11",
-    "url": "https://funpay.com/en/lots/offer?id=83020256",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "84912347",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Alliance] rogue 60 full 800gs, 8/8 , fellstriker 63ilvl gs 2 specs + pvp, 60 level, Gnome, Rogue",
-    "precio": "$581.26",
-    "url": "https://funpay.com/en/lots/offer?id=84912347",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "84183296",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] Wow midnight, wow forever, overwatch 2, Diablo 3, 47 level, Orc, Hunter",
-    "precio": "$254.30",
-    "url": "https://funpay.com/en/lots/offer?id=84183296",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "81659609",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] Warlock 31lvl, 31 level, Orc, Warlock",
-    "precio": "$129.16",
-    "url": "https://funpay.com/en/lots/offer?id=81659609",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "85387339",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Alliance] UA acc(active 24 days sub) 32 gnome priest (130 mining/120 cooking/70 herbalism) fake name, 32 level, Gnome, Priest",
-    "precio": "$48.11",
-    "url": "https://funpay.com/en/lots/offer?id=85387339",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "82121044",
-    "fuente": "FunPay",
-    "tipo": "vendida",
-    "titulo": "[(EU) PvP | Horde] Pal 60 100%mount  mining,medicine, fishing 300.blacksmithing240lvl 6 pieces of t0.5, 60 level, Undead, Paladin",
-    "precio": "$470.27",
-    "url": "https://funpay.com/en/lots/offer?id=82121044",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "83923641",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvE | Horde] hunter 60lvl maunt 100% ru name, 60 level, Orc, Hunter",
-    "precio": "$167.11",
-    "url": "https://funpay.com/en/lots/offer?id=83923641",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "84268123",
-    "fuente": "FunPay",
-    "tipo": "precio",
-    "titulo": "[(EU) PvP | Horde] 🐘💨🔥💀  Level 60 Hunter || 60% mount || Skinning (300) || NO RMT || Personal account || 500+ gold 🐘💨🔥💀, 60 level, Orc, Hunter",
-    "precio": "$116.98",
-    "precio_anterior": "$130.06",
-    "url": "https://funpay.com/en/lots/offer?id=84268123",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "86174246",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Alliance] World of Warcraft: Forever ✅💎 0 HOURS + NATIVE MAIL, 1 level, Gnome, Warrior",
-    "precio": "$52.00",
-    "url": "https://funpay.com/en/lots/offer?id=86174246",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "86174215",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Alliance] World of Warcraft: Forever ✅ 0 Hours + Native Mail ✅, 1 level, Gnome, Warrior",
-    "precio": "$100.37",
-    "url": "https://funpay.com/en/lots/offer?id=86174215",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
-  },
-  {
-    "id": "86174186",
-    "fuente": "FunPay",
-    "tipo": "nueva",
-    "titulo": "[(EU) PvP | Alliance] World of Warcraft: Forever ✅ 0 Hours + Native Mail ✅, 1 level, Gnome, Warrior",
-    "precio": "$130.61",
-    "url": "https://funpay.com/en/lots/offer?id=86174186",
-    "fecha": "2026-12-22T19:28:29.113434+00:00"
   }
 ]
