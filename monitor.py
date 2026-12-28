@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import html
 import json
 import os
@@ -31,7 +31,8 @@ USER_AGENT = (
 DOCS_DIR = "docs"
 ARCHIVO_NOTIFICACIONES = os.path.join(DOCS_DIR, "notificaciones.json")
 ARCHIVO_CATALOGO_WEB = os.path.join(DOCS_DIR, "catalogo.json")
-MAX_NOTIFICACIONES = 1000
+ARCHIVO_RESUMEN_SEMANAL = os.path.join(DOCS_DIR, "resumen_semanal.json")
+DIAS_RETENCION = 7
 
 # Reglas opcionales para filtrar alertas en Telegram (la web siempre guarda todo)
 EXCLUIR_SERVICIOS_TG = True
@@ -284,6 +285,58 @@ def escanear_g2g():
     return ofertas_encontradas
 
 
+def parsear_fecha_iso(fecha_str):
+    if not fecha_str:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(fecha_str).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt
+    except ValueError:
+        return None
+
+
+def actualizar_resumen_semanal(expiradas):
+    vendidas_exp = [item for item in expiradas if (item.get("tipo") or "vendida") == "vendida"]
+    if not vendidas_exp and os.path.exists(ARCHIVO_RESUMEN_SEMANAL):
+        return
+
+    resumen = {}
+    if os.path.exists(ARCHIVO_RESUMEN_SEMANAL):
+        try:
+            with open(ARCHIVO_RESUMEN_SEMANAL, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    resumen = data
+        except Exception:
+            resumen = {}
+
+    for item in vendidas_exp:
+        dt = parsear_fecha_iso(item.get("fecha")) or datetime.now(timezone.utc)
+        iso_year, iso_week, _ = dt.isocalendar()
+        clave = f"{iso_year}-W{iso_week:02d}"
+        if clave not in resumen:
+            resumen[clave] = {
+                "semana": clave,
+                "vendidas": 0,
+                "suma_usd": 0.0,
+                "con_precio": 0,
+                "por_fuente": {},
+            }
+        entry = resumen[clave]
+        entry["vendidas"] += 1
+        precio_num = parsear_precio(item.get("precio"))
+        if precio_num is not None and precio_num > 0:
+            entry["suma_usd"] = round(entry["suma_usd"] + precio_num, 2)
+            entry["con_precio"] += 1
+        fuente = item.get("fuente", "PlayerAuctions")
+        entry["por_fuente"][fuente] = entry["por_fuente"].get(fuente, 0) + 1
+
+    with open(ARCHIVO_RESUMEN_SEMANAL, "w", encoding="utf-8") as f:
+        json.dump(resumen, f, ensure_ascii=False, indent=2)
+
+
 def guardar_notificaciones(nuevas_alertas):
     os.makedirs(DOCS_DIR, exist_ok=True)
     historial = []
@@ -296,9 +349,23 @@ def guardar_notificaciones(nuevas_alertas):
         except Exception:
             historial = []
 
-    actualizado = (nuevas_alertas + historial)[:MAX_NOTIFICACIONES]
+    ahora = datetime.now(timezone.utc)
+    limite = ahora - timedelta(days=DIAS_RETENCION)
+    combinado = nuevas_alertas + historial
+
+    recientes = []
+    expiradas = []
+    for item in combinado:
+        dt = parsear_fecha_iso(item.get("fecha"))
+        if dt is None or dt >= limite:
+            recientes.append(item)
+        else:
+            expiradas.append(item)
+
+    actualizar_resumen_semanal(expiradas)
+
     with open(ARCHIVO_NOTIFICACIONES, "w", encoding="utf-8") as f:
-        json.dump(actualizado, f, ensure_ascii=False, indent=2)
+        json.dump(recientes, f, ensure_ascii=False, indent=2)
 
 
 def guardar_catalogo_web(catalogo_por_fuente, ahora_iso):

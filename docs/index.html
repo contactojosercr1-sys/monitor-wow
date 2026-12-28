@@ -748,6 +748,7 @@
       viewMode: "cards",
       alerts: [],
       catalog: [],
+      weeklyArchive: {},
       sources: ["PlayerAuctions", "FunPay", "G2G"],
       favs: loadFavs(),
       favOnly: false,
@@ -1128,6 +1129,47 @@
       `;
     }
 
+    function renderWeeklyArchive() {
+      const weeks = Object.values(state.weeklyArchive || {}).sort((a, b) =>
+        String(b.semana || "").localeCompare(String(a.semana || ""))
+      );
+      if (!weeks.length) {
+        return `
+          <div class="rank-card" style="margin-bottom:18px;">
+            <h3>Histórico semanal archivado (antes de limpieza automática de 7 días)</h3>
+            <div style="color:var(--muted);font-size:0.84rem;">Cuando pasen 7 días desde las primeras ventas, aquí se acumulará cuánto se vendió cada semana antes de limpiar el detalle.</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="rank-card" style="margin-bottom:18px;">
+          <h3>Histórico semanal archivado (antes de limpieza de 7 días)</h3>
+          <div class="ranking-grid" style="margin-bottom:0;">
+            ${weeks.map((w) => {
+              const avg = w.con_precio ? Math.round(w.suma_usd / w.con_precio) : 0;
+              const tiendas = Object.entries(w.por_fuente || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+              return `
+                <div class="info-rows">
+                  <div class="info-row highlight">
+                    <span class="lbl">Semana ${escapeHtml(w.semana)}</span>
+                    <span class="val mono">${w.vendidas} vendidas</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="lbl">Total / Promedio</span>
+                    <span class="val mono">$${Math.round(w.suma_usd || 0)} · Prom. $${avg}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="lbl">Por tienda</span>
+                    <span class="val mono" style="font-size:0.76rem;">${escapeHtml(tiendas || "—")}</span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderStoreComparison() {
       const rows = state.sources.map((src) => {
         const catItems = state.catalog.filter((i) => i.fuente === src && matchesFilters({ ...i, fuente: src }, false));
@@ -1266,6 +1308,7 @@
         </div>
 
         ${render7DayTrend()}
+        ${renderWeeklyArchive()}
         ${renderStoreComparison()}
 
         <div class="ranking-grid">
@@ -1482,13 +1525,15 @@
     async function loadData() {
       const bust = `?t=${Date.now()}`;
       try {
-        const [alertsRes, catalogRes] = await Promise.all([
+        const [alertsRes, catalogRes, archiveRes] = await Promise.all([
           fetch(`./notificaciones.json${bust}`),
           fetch(`./catalogo.json${bust}`),
+          fetch(`./resumen_semanal.json${bust}`),
         ]);
 
         const rawAlerts = alertsRes.ok ? await alertsRes.json() : [];
         state.alerts = Array.isArray(rawAlerts) ? rawAlerts.map(enrichItem) : [];
+        state.weeklyArchive = archiveRes.ok ? await archiveRes.json() : {};
 
         if (catalogRes.ok) {
           const catData = await catalogRes.json();
@@ -1505,7 +1550,7 @@
 
         const soldTodayCount = state.alerts.filter((a) => (a.tipo || "vendida") === "vendida" && isToday(a.fecha)).length;
         $("statSoldToday").textContent = soldTodayCount;
-        $("statAlertsSub").textContent = `Total historial: ${state.alerts.length}`;
+        $("statAlertsSub").textContent = `Últimos 7 días: ${state.alerts.length} (sin límite)`;
         $("statCatalog").textContent = state.catalog.length;
         $("statSourcesSub").textContent = `${state.sources.length} tiendas conectadas`;
         $("tabAlertsCount").textContent = state.alerts.length;
