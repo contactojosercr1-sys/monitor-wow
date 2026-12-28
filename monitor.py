@@ -226,7 +226,7 @@ def escanear_g2g():
     }
 
     for pagina in range(1, MAX_PAGINAS_G2G + 1):
-        url = f"{BASE_URL_G2G}?page={pagina}" if pagina > 1 else BASE_URL_G2G
+        url = f"{BASE_URL_G2G}?sort=lowest_price&page={pagina}"
         try:
             resp = requests.get(url, headers=headers, cookies=cookies, timeout=30)
             resp.raise_for_status()
@@ -371,6 +371,17 @@ def procesar_fuente(nombre, archivo_db, escanear_fn, min_ofertas, ahora_iso, ven
         return ofertas_anteriores, []
 
     print(f"✅ [{nombre}] Total cuentas activas leídas: {len(ofertas_actuales)}")
+
+    if ofertas_anteriores and len(ofertas_anteriores) >= 50:
+        desaparecidas = sum(1 for oid in ofertas_anteriores if oid not in ofertas_actuales)
+        if desaparecidas > len(ofertas_anteriores) * 0.25:
+            print(
+                f"[{nombre}] Advertencia: Rotación masiva detectada ({desaparecidas}/{len(ofertas_anteriores)} desaparecidas). "
+                f"Actualizando base sin emitir falsas alertas."
+            )
+            with open(archivo_db, "w", encoding="utf-8") as f:
+                json.dump(ofertas_actuales, f, ensure_ascii=False, indent=4)
+            return ofertas_actuales, []
 
     alertas = []
     vendidas_detectadas = []
